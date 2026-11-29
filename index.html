@@ -2282,13 +2282,10 @@ const cardSub = c => c.p ? c.p.sub : c.deck === "leno" ? t("leno.sub", { n: c.n,
 
 /* ================= card art ================= */
 /* Rider–Waite–Smith 1909 (public domain) scans, published alongside the page in cards/ */
-/* Lenormand faces were drawn by the studio (Gemini) and published alongside in cards/lenormand-NN.jpg */
+/* Lenormand faces: the studio's own illustrations (2026-11), cards/leno-NN.jpg, 600×994 */
 const pad2 = n => String(n).padStart(2, "0");
-const cardSrc = c => c.p ? c.p.img : "cards/" + (c.deck === "leno" ? "lenormand-" + pad2(c.n) : c.major ? "major-" + pad2(c.n) : c.suit + "-" + pad2(c.rank + 1)) + ".jpg";
-// Lenormand scans have white paper corners; a per-card alpha mask (…-mask.png) trims them so the torn edge shows
-const cardFace = c => c.deck === "leno"
-  ? `<div class="cardwrap"><img class="cardimg masked" src="${cardSrc(c)}" alt="${esc(cardName(c))}" draggable="false" style="--mask:url(cards/lenormand-${pad2(c.n)}-mask.png)"></div>`
-  : `<img class="cardimg" src="${cardSrc(c)}" alt="${esc(cardName(c))}" draggable="false">`;
+const cardSrc = c => c.p ? c.p.img : "cards/" + (c.deck === "leno" ? "leno-" + pad2(c.n) : c.major ? "major-" + pad2(c.n) : c.suit + "-" + pad2(c.rank + 1)) + ".jpg";
+const cardFace = c => `<img class="cardimg" src="${cardSrc(c)}" alt="${esc(cardName(c))}" draggable="false">`;
 const BACK_LENO = `<img class="cardimg back-img" src="cards/back-leno.jpg" alt="" draggable="false">`;
 const BACK = `<img class="cardimg back-img" src="cards/back-tarot.jpg" alt="" draggable="false">`;
 
@@ -2321,7 +2318,7 @@ const BACK_THOTH = `<img class="cardimg back-img" src="cards/back-thoth.jpg" alt
 // kind = which deck is in use; T.deck = the face-down pile of card ids for that deck
 const KINDS = {
   rws: { cards: CARDS, back: BACK, ar: 140 / 240, imgAr: 250 / 430, modes: ["single", "three", "free"], labels: "spread.", head: "tarot." },
-  leno: { cards: LCARDS, back: BACK_LENO, ar: 160 / 238, imgAr: 848 / 1264, modes: ["single", "three", "nine", "free"], labels: "lspread.", head: "leno." },
+  leno: { cards: LCARDS, back: BACK_LENO, ar: 600 / 994, imgAr: 600 / 994, modes: ["single", "three", "nine", "free"], labels: "lspread.", head: "leno." },
   osho: { cards: OCARDS, back: BACK_OSHO, ar: 1000 / 1480, imgAr: 1000 / 1480, modes: ["free"], labels: "spread.", head: "osho.", priv: true },
   mix: { cards: MCARDS, back: BACK, ar: 140 / 240, imgAr: 250 / 430, modes: ["free"], labels: "spread.", head: "mix.", priv: true, mix: true },
   thoth: { cards: TCARDS, back: BACK_THOTH, ar: 2 / 3, imgAr: 2 / 3, modes: ["free"], labels: "spread.", head: "thoth.", priv: true }
@@ -2472,10 +2469,7 @@ async function cardBitmap(card, w) {
   const h = Math.round(w * img.naturalHeight / img.naturalWidth);
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   const x = c.getContext("2d");
-  if (card.deck === "leno") {
-    x.drawImage(img, 0, 0, w, h);
-    try { const m = await loadImg(`cards/lenormand-${pad2(card.n)}-mask.png`); x.globalCompositeOperation = "destination-in"; x.drawImage(m, 0, 0, w, h); } catch (e) { /* keep the plain card */ }
-  } else { rrect(x, 0, 0, w, h, Math.round(w * .045)); x.clip(); x.drawImage(img, 0, 0, w, h); }
+  rrect(x, 0, 0, w, h, Math.round(w * .045)); x.clip(); x.drawImage(img, 0, 0, w, h);
   return c;
 }
 async function makeReadingImage(hideQ) {
