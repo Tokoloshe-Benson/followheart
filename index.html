@@ -171,8 +171,8 @@ button { cursor: pointer; }
 /* ---------- tab bar ---------- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  padding: 8px max(10px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 8px max(4px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px));
   background: var(--bar-bg);
   border-top: 1px solid var(--bar-line);
   box-shadow: 0 -10px 28px rgba(0, 0, 0, .22);
@@ -186,18 +186,18 @@ button { cursor: pointer; }
 .tabbar button {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 2px 0; border: 0; background: none; color: var(--fg);
-  font-size: .9rem; font-weight: 600; letter-spacing: .08em; white-space: nowrap;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em; white-space: nowrap;
   opacity: .72; transition: opacity .2s, color .2s;
 }
-:root[lang="en"] .tabbar button { letter-spacing: .03em; }
+:root[lang="en"] .tabbar button { letter-spacing: .02em; }
 .tabbar button[aria-selected="true"] { color: var(--tab-on); opacity: 1; }
 .tabbar svg {
-  width: 24px; height: 24px; box-sizing: content-box; padding: 4px 18px; border-radius: 999px;
+  width: 24px; height: 24px; box-sizing: content-box; padding: 4px 12px; border-radius: 999px;
   transition: background-color .2s;
 }
 .tabbar button[aria-selected="true"] svg { background: color-mix(in srgb, var(--tab-on) 18%, transparent); }
 @media (hover: hover) { .tabbar button:hover { opacity: 1; } }
-@media (max-width: 340px) { .tabbar button { font-size: .82rem; letter-spacing: .02em; } .tabbar svg { padding-inline: 12px; } }
+@media (max-width: 359px) { .tabbar button { font-size: .74rem; letter-spacing: 0; } .tabbar svg { padding-inline: 8px; } }
 
 /* ---------- studio home ---------- */
 .home-hero { display: grid; justify-items: center; gap: 10px; text-align: center; padding-block: 10px 6px; }
@@ -879,6 +879,69 @@ details.panel[open] > summary::after { content: "－"; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+/* ---------- 有趣占卜：飲料之神 ---------- */
+:root[data-tab="fun"] {
+  --page-bg: #f7eee2; --fg: #5a3a22; --fg-dim: #946b4b;
+  --bar-bg: rgba(255, 250, 243, .92); --bar-line: rgba(90, 58, 34, .14); --tab-on: #8a5a2b;
+  --ctl-bg: #fffaf3; --ctl-line: rgba(90, 58, 34, .22);
+  --fun-acc: #b97a2e; --fun-card: #fffaf3; --fun-chip-on: #8a5a2b; --fun-chip-on-fg: #fffaf3;
+  color-scheme: light;
+}
+:root[data-tab="fun"][data-fun="santa"] {
+  --page-bg: #5e1419; --fg: #fff4e2; --fg-dim: #f1c9a0;
+  --bar-bg: rgba(70, 14, 19, .94); --bar-line: rgba(242, 196, 107, .3); --tab-on: #f2c46b;
+  --ctl-bg: rgba(255, 255, 255, .08); --ctl-line: rgba(242, 196, 107, .4);
+  --fun-acc: #f2c46b; --fun-card: #741b22; --fun-chip-on: #1f6b45; --fun-chip-on-fg: #fff4e2;
+  color-scheme: dark;
+}
+:root[data-tab="fun"][data-fun="santa"] body {
+  background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.5) 0 1.5px, transparent 2.5px), radial-gradient(circle at 70% 40%, rgba(255,255,255,.4) 0 1.5px, transparent 2.5px), radial-gradient(circle at 35% 75%, rgba(255,255,255,.45) 0 2px, transparent 3px);
+  background-size: 90px 90px, 130px 130px, 170px 170px;
+}
+#view-fun .footnote { color: var(--fg-dim); }
+.fun-mode { display: flex; align-self: center; padding: 4px; gap: 4px; border-radius: 999px; background: var(--ctl-bg); border: 1px solid var(--ctl-line); }
+.fun-mode button { min-height: 38px; padding: 6px 18px; border: 0; border-radius: 999px; background: none; color: var(--fg); letter-spacing: .08em; opacity: .75; }
+.fun-mode button[aria-pressed="true"] { background: var(--fun-chip-on); color: var(--fun-chip-on-fg); opacity: 1; }
+.fun-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.fun-art { width: 180px; height: 180px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(120, 70, 20, .25)); }
+.fun-hero.shaking .fun-art { animation: fun-shake .32s ease-in-out infinite; }
+@keyframes fun-shake { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-9deg) translateY(-4px); } 75% { transform: rotate(9deg) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .fun-hero.shaking .fun-art { animation: none; opacity: .6; } }
+.fun-name { margin: 0; font-family: var(--f-display); font-size: 1.35rem; letter-spacing: .2em; color: var(--fun-acc); }
+:root[lang="en"] .fun-name { font-family: var(--f-latin); font-size: 1.6rem; letter-spacing: .03em; }
+.fun-legend { margin: 0; max-width: 34ch; font-size: .92rem; line-height: 1.75; color: var(--fg-dim); }
+.fun-label { margin: 0 0 8px; font-weight: 600; }
+.fun-label .muted { font-weight: 400; font-size: .8rem; }
+.fun-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fun-chip { min-height: 36px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--ctl-line); background: var(--ctl-bg); color: var(--fg); font-size: .86rem; }
+.fun-chip[aria-pressed="true"] { background: var(--fun-chip-on); border-color: var(--fun-chip-on); color: var(--fun-chip-on-fg); }
+.fun-go {
+  align-self: center; min-height: 52px; padding: 10px 34px; border: 0; border-radius: 999px;
+  background: linear-gradient(180deg, #d59a4b, #a8692a); color: #fffaf3; font-size: 1.05rem; font-weight: 700; letter-spacing: .14em;
+  box-shadow: 0 8px 20px rgba(140, 80, 30, .3); transition: transform .15s;
+}
+:root[data-fun="santa"] .fun-go { background: linear-gradient(180deg, #2b8a5a, #1a5c3b); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); border: 2px solid #f2c46b; }
+:root[lang="en"] .fun-go { letter-spacing: .04em; }
+.fun-go:active { transform: scale(.97); }
+.fun-go:disabled { opacity: .7; }
+.fun-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+  padding: 22px 18px 18px; border-radius: 22px; background: var(--fun-card);
+  border: 2px solid color-mix(in srgb, var(--fun-acc) 55%, transparent);
+  box-shadow: 0 10px 26px rgba(90, 58, 34, .15); animation: fun-pop .45s ease-out;
+}
+@keyframes fun-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fun-card { animation: none; } }
+.fun-r-eye { font-size: .8rem; letter-spacing: .25em; color: var(--fun-acc); }
+.fun-card p { margin: 0; }
+.fun-r-shop { font-weight: 600; color: var(--fun-acc); }
+.fun-r-drink { font-family: var(--f-display); font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: .06em; }
+.fun-r-line { max-width: 30ch; margin-top: 6px !important; line-height: 1.8; }
+.fun-r-free, .fun-r-note, .fun-r-privacy { font-size: .8rem; color: var(--fg-dim); }
+.fun-r-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.fun-btn { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 40%, transparent); cursor: pointer; }
+.fun-btn.solid { background: var(--fun-chip-on); border-color: var(--fun-chip-on); color: var(--fun-chip-on-fg); }
+.fun-again { margin-top: 4px; padding: 6px 10px; border: 0; background: none; color: var(--fun-acc); text-decoration: underline; text-underline-offset: 4px; }
 </style>
 
 <!-- shared SVG definitions -->
@@ -1150,6 +1213,36 @@ details.panel[open] > summary::after { content: "－"; }
     </div><!-- /mineJar -->
   </section>
 
+  <!-- ================= FUN：飲料之神 ================= -->
+  <section class="view" id="view-fun" aria-labelledby="funTitle" hidden>
+    <header class="view-head">
+      <span class="eyebrow" data-i18n="fun.eyebrow">Just for fun</span>
+      <h1 id="funTitle" data-i18n="fun.title">有趣占卜</h1>
+    </header>
+
+    <div class="fun-mode" id="funMode" role="group" data-i18n-aria="fun.mode.aria" aria-label="選擇守護者" hidden>
+      <button type="button" data-fmode="god" aria-pressed="true" data-i18n="fun.god.name">飲料之神</button>
+      <button type="button" data-fmode="santa" aria-pressed="false" data-i18n="fun.santa.name">耶誕老人</button>
+    </div>
+
+    <div class="fun-hero" id="funHero">
+      <img class="fun-art" id="funArt" src="cards/fun-god.webp" width="180" height="180" alt="">
+      <h2 class="fun-name" id="funName">飲料之神</h2>
+      <p class="fun-legend" id="funLegend"></p>
+    </div>
+
+    <div class="fun-shops">
+      <p class="fun-label"><span data-i18n="fun.shops.label">要從哪些店抽？</span> <span class="muted" data-i18n="fun.shops.hint">可以只選喜歡的店</span></p>
+      <div class="fun-chips" id="funChips"></div>
+    </div>
+
+    <button type="button" class="fun-go" id="funGo">向飲料之神祈求</button>
+
+    <div id="funResult" aria-live="polite" hidden></div>
+
+    <p class="footnote" data-i18n="fun.disclaimer">本功能為趣味創作，與各飲料品牌無關；實際品項以門市為準。</p>
+  </section>
+
   <!-- ================= SERVICES ================= -->
   <section class="view" id="view-services" aria-labelledby="svcTitle" hidden>
     <header class="view-head">
@@ -1199,7 +1292,7 @@ details.panel[open] > summary::after { content: "－"; }
 <nav class="tabbar" role="tablist" data-i18n-aria="tabs.aria" aria-label="分頁">
   <button type="button" role="tab" id="tab-home" data-tab="home" aria-selected="true" aria-controls="view-home">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5a7.5 7.5 0 1 0 0 15a9 9 0 0 1 0-15z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17.5 8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg>
-    <span data-i18n="tab.home">隨心工作坊</span>
+    <span data-i18n="tab.home">工作坊</span>
   </button>
   <button type="button" role="tab" id="tab-tarot" data-tab="tarot" aria-selected="false" aria-controls="view-tarot">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="11" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-8 10 12)"/><rect x="9" y="4" width="11" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(6 14 12)"/><path d="M14.5 10.5l.8 1.7 1.8.2-1.3 1.2.4 1.8-1.7-.9-1.6.9.3-1.8-1.3-1.2 1.8-.2z" fill="currentColor"/></svg>
@@ -1208,6 +1301,10 @@ details.panel[open] > summary::after { content: "－"; }
   <button type="button" role="tab" id="tab-lots" data-tab="lots" aria-selected="false" aria-controls="view-lots">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12l-1.4 9.2a1.5 1.5 0 0 1-1.5 1.3H8.9a1.5 1.5 0 0 1-1.5-1.3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 11V4.5M12 11V2.5M15 11V5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     <span data-i18n="tab.lots">短籤</span>
+  </button>
+  <button type="button" role="tab" id="tab-fun" data-tab="fun" aria-selected="false" aria-controls="view-fun">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 8.5h11.4l-1.4 11.6a1.6 1.6 0 0 1-1.6 1.4H9.3a1.6 1.6 0 0 1-1.6-1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 8.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.5 8.5l1.8-6h2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="17.6" r="1.1" fill="currentColor"/><circle cx="13" cy="18.4" r="1.1" fill="currentColor"/><circle cx="11.6" cy="15.6" r="1.1" fill="currentColor"/></svg>
+    <span data-i18n="tab.fun">有趣占卜</span>
   </button>
   <button type="button" role="tab" id="tab-services" data-tab="services" aria-selected="false" aria-controls="view-services">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8.5h8M8 12h8M8 15.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -1234,10 +1331,46 @@ const I18N = {
     "title": "隨心工作坊｜台北塔羅占卜・塔羅教學・免費線上抽牌",
     "lang.label": "語言",
     "tabs.aria": "分頁",
-    "tab.home": "隨心工作坊",
+    "tab.home": "工作坊",
     "tab.tarot": "占卜",
     "tab.lots": "短籤",
     "tab.services": "課程服務",
+    "tab.fun": "有趣占卜",
+    "fun.eyebrow": "Just for fun",
+    "fun.title": "有趣占卜",
+    "fun.mode.aria": "選擇守護者",
+    "fun.god.name": "飲料之神",
+    "fun.santa.name": "耶誕老人",
+    "fun.god.legend": "傳說在每一家手搖店的雲端之上，住著一位飲料之神。祂守護著每一位愛喝飲料的信徒，會為誠心祈求的人指引一杯帶來好運的飲料。",
+    "fun.santa.legend": "耶誕老人聽說了飲料之神的傳說，也駕著雪橇趕來湊熱鬧！今天抽到的飲料，有雙重好運加持。",
+    "fun.shops.label": "要從哪些店抽？",
+    "fun.shops.hint": "可以只選喜歡的店",
+    "fun.shops.all": "全部混在一起",
+    "fun.draw": "向飲料之神祈求",
+    "fun.drawSanta": "請耶誕老人抽一杯",
+    "fun.drawing": "飲料之神正在搖杯…",
+    "fun.drawingSanta": "耶誕老人正在翻禮物袋…",
+    "fun.res.god": "今日改運飲料",
+    "fun.res.santa": "耶誕雙重好運飲料",
+    "fun.quote": "「{s}」",
+    "fun.free": "甜度、冰塊、大小，隨你的心。",
+    "fun.nameNote": "",
+    "fun.photo": "用我的照片做分享圖",
+    "fun.nophoto": "不用照片，直接做",
+    "fun.privacy": "照片只在你的手機裡處理，不會上傳。",
+    "fun.photoFail": "這張照片讀不出來，換一張試試看",
+    "fun.again": "再抽一次",
+    "fun.santaAsk": "想不想要耶誕老人給予你的雙重好運呢？",
+    "fun.santaYes": "想要！",
+    "fun.santaNo": "下次再說",
+    "fun.santaToast": "耶誕老人來了！最上方可以切換守護者",
+    "fun.disclaimer": "本功能為趣味創作，與各飲料品牌無關；實際品項以門市為準。",
+    "fun.file": "飲料之神-{date}.png",
+    "fun.img.god": "飲料之神的神諭",
+    "fun.img.santa": "耶誕老人的雙重好運",
+    "fun.img.brand": "隨心工作坊 · tokoloshe-benson.github.io/followheart",
+    "fun.img.stampGod": "已\n庇佑",
+    "fun.img.stampSanta": "雙倍\n好運",
     "close": "關閉",
     "btn.cancel": "取消",
 
@@ -1719,6 +1852,42 @@ const I18N = {
     "tab.tarot": "Readings",
     "tab.lots": "Slips",
     "tab.services": "Services",
+    "tab.fun": "Fun",
+    "fun.eyebrow": "Just for fun",
+    "fun.title": "Fun Readings",
+    "fun.mode.aria": "Choose your guardian",
+    "fun.god.name": "Drink Deity",
+    "fun.santa.name": "Santa",
+    "fun.god.legend": "Legend says that high above every bubble-tea shop lives the Drink Deity, guardian of everyone who loves a good drink. Pray sincerely, and the Deity will point you to a cup that brings you luck.",
+    "fun.santa.legend": "Santa heard the legend of the Drink Deity and sleighed over to join the fun! Today's drink comes with double luck.",
+    "fun.shops.label": "Draw from which shops?",
+    "fun.shops.hint": "Pick only your favorites if you like",
+    "fun.shops.all": "Mix them all",
+    "fun.draw": "Ask the Drink Deity",
+    "fun.drawSanta": "Ask Santa for a drink",
+    "fun.drawing": "The Deity is shaking the cup…",
+    "fun.drawingSanta": "Santa is digging through his sack…",
+    "fun.res.god": "Your lucky drink today",
+    "fun.res.santa": "Your double-luck Christmas drink",
+    "fun.quote": "“{s}”",
+    "fun.free": "Sugar, ice and size: follow your heart.",
+    "fun.nameNote": "Drink names are shown as they appear on the shops' menus (in Chinese).",
+    "fun.photo": "Make a share image with my photo",
+    "fun.nophoto": "Make it without a photo",
+    "fun.privacy": "Your photo is processed only on your device. It's never uploaded.",
+    "fun.photoFail": "Couldn't read that photo. Try another one.",
+    "fun.again": "Draw again",
+    "fun.santaAsk": "Would you like Santa to give you double luck?",
+    "fun.santaYes": "Yes, please!",
+    "fun.santaNo": "Maybe later",
+    "fun.santaToast": "Santa is here! Switch guardians at the top.",
+    "fun.disclaimer": "Just for fun; not affiliated with any drink brand. Menus vary by store.",
+    "fun.file": "drink-deity-{date}.png",
+    "fun.img.god": "The Drink Deity Has Spoken",
+    "fun.img.santa": "Santa's Double Luck",
+    "fun.img.brand": "Follow Heart Studio · tokoloshe-benson.github.io/followheart",
+    "fun.img.stampGod": "BLESSED",
+    "fun.img.stampSanta": "DOUBLE\nLUCK",
     "close": "Close",
     "btn.cancel": "Cancel",
 
@@ -2553,7 +2722,7 @@ let shotFileName = null;
 async function openShot(make = makeReadingImage, qSel = "#tq", kind = "t", fileName = null) {
   shotFileName = fileName;
   const bc = kind === "l" ? "l-btn" : "t-btn";
-  const hasQ = !!$(qSel).value.trim();
+  const qEl = qSel && $(qSel); const hasQ = !!(qEl && qEl.value.trim());
   openSheet(`<div class="shot"><h2 class="shot-title">${esc(t("shot.title"))}</h2>
     <div class="shot-frame"><p class="muted shot-wait">${esc(t("shot.making"))}</p></div>
     ${hasQ ? `<label class="shot-hide"><input type="checkbox" id="shotHideQ"> ${esc(t("shot.hideQ"))}</label>` : ""}
@@ -3825,6 +3994,7 @@ function applyLanguage() {
   if (currentSlip) { const r = $("#lotResult"); r.innerHTML = ""; r.appendChild(slipEl(currentSlip.lot, currentSlip.n, false)); }
   else clearResult();
   setJar(GYS.jar); gyRenderStage(); gyRenderResult();
+  renderFun();
   renderVisits();
   if (PUB.on) pubRender();
 }
@@ -3893,8 +4063,241 @@ langSel.addEventListener("change", () => {
   applyLanguage();
 });
 
+/* ================= 有趣占卜：飲料之神 =================
+   12 家飲料店的常態品項（2026-12 整理，來源見 有趣占卜/飲料之神_菜單.md），抽籤時每一款機會相同。
+   美術圖由 Codex 製作：cards/fun-god.webp（飲料之神）、cards/fun-santa.webp（Q 版耶誕老人），規格見 AI協作/飲料之神_美術規格.md */
+const FUN_SHOPS = [
+  { id: "50lan", zh: "50嵐", en: "50 Lan", d: "梅の綠|柚子紅茶|柚子綠茶|柚子青茶|柚子烏龍|冰淇淋紅茶|冰淇淋綠茶|冰淇淋青茶|冰淇淋烏龍茶|檸檬綠|桔子綠|8冰綠|養樂多綠|旺來紅|旺來綠|檸檬紅茶|四季春青茶|茉莉綠茶|阿薩姆紅茶|黃金烏龍|紅茶瑪奇朵|青茶瑪奇朵|綠茶瑪奇朵|烏龍瑪奇朵|奶茶|奶綠|烏龍奶|四季奶青|椰果奶茶|珍珠奶茶|波霸奶茶|珍珠奶綠|波霸奶綠|波霸烏龍奶茶|阿華田|紅茶拿鐵|綠茶拿鐵|烏龍拿鐵|青茶拿鐵|阿華田拿鐵|重焙烏龍拿鐵|波霸鮮奶|珍珠鮮奶|柚子茶|8冰茶|檸檬汁|金桔檸檬|檸檬梅汁|檸檬多多|四季春＋珍波椰|波霸紅茶|珍珠綠茶|布丁奶茶|芒果青|荔枝烏龍" },
+  { id: "chingshin", zh: "清心福全", en: "Ching Shin", d: "烏龍綠茶|特級綠茶|錫蘭紅茶|極品菁茶|原鄉四季|特選普洱|嚴選高山茶|相思紅豆奶茶|琥珀黑糖奶茶|茶凍奶綠|珍珠奶茶|波霸奶茶|錫蘭奶紅|烏龍奶茶|特級奶綠|仙草凍奶茶|椰果奶茶|布丁奶茶|蜜香奶茶|芝麻奶茶|相思紅豆鮮奶茶|珍珠琥珀黑糖鮮奶|甘蔗鮮奶|雙凍拿鐵|紅茶拿鐵|珍珠紅茶拿鐵|珍珠蜜香鮮奶普洱|頂級可可拿鐵|鮮奶冬瓜|厚芋頭鮮奶|妃嚐美荔|荔枝紅茶|梅子綠茶|蜂蜜烏龍|蜜香綠茶|頂級可可|蜜茶|情人茶|紅柚綠茶|紅心芭樂檸檬|甘蔗四季|柳橙綠|鳳梨紅茶|蜜香檸檬|金桔檸檬|檸檬紅茶|檸檬綠茶|檸檬汁|桔茶|雙Q百香果綠茶|百香果綠茶|冬瓜茶|冬瓜菁茶|冬瓜檸檬|優多綠茶|蘆薈優多綠茶|優多檸檬|紅心芭樂優多|冰淇淋紅茶|紅茶三兄弟|蘋果醋紅茶|藍莓醋紅茶|Red Bull 紅牛能量紅茶" },
+  { id: "coco", zh: "CoCo 都可", en: "CoCo", d: "粉角檸檬冬瓜|粉角鮮奶茶|粉角奶茶|檸檬奇遇金桔|21歲輕檸烏龍|鮮檸檬紅茶|鮮檸檬綠茶|百香綠茶|芒果綠茶|芒裡偷閒奇亞籽|檸檬冬瓜露|蕎麥冬瓜露|金桔檸檬|綠茶養樂多|金蘋烏龍|百香雙響炮|生椰楊枝甘露|葡萄柚果粒茶|紅柚雙響炮|茉莉綠茶|21歲青烏龍|四季春青茶|高山紅茶|四季珍椰青|仙草蜜|奶茶三兄弟|阿薩姆奶茶|珍珠奶茶|布丁奶茶|茉香凍奶綠|英式鮮奶茶|珍珠鮮奶茶|芋頭牛奶|手作仙草凍乳|綠豆沙|綠豆沙牛奶|芒果冰沙|可可甜心珍奶|蕎麥可可甜心|可可甜心牛乳|可可甜心奶茶" },
+  { id: "milksha", zh: "迷客夏", en: "Milksha", d: "娜杯紅茶|英倫伯爵紅茶|大正醇香紅茶|原片初露青茶|茉莉原淬綠茶|琥珀高峰烏龍|娜杯紅茶拿鐵|伯爵紅茶拿鐵|大正紅茶拿鐵|琥珀烏龍拿鐵|茉香綠茶拿鐵|原片青茶拿鐵|珍珠伯爵紅茶拿鐵|珍珠大正紅茶拿鐵|珍珠娜杯紅茶拿鐵|輕纖蕎麥茶|桂香輕蕎麥|輕纖蕎麥拿鐵|焙香決明大麥|焙香大麥拿鐵|原鄉冬瓜茶|冬瓜檸檬|冬瓜麥茶|芋頭鮮奶|珍珠鮮奶|手炒黑糖鮮奶|嫩仙草凍奶|桂香原片青|桂香青檸蜂蜜粉粿|白甘蔗青茶|冬瓜青茶|柳丁綠茶|柳丁青茶|青檸香茶|蜂蜜檸檬晶凍|香柚綠茶|養樂多綠|冰萃柳丁" },
+  { id: "kebuke", zh: "可不可熟成紅茶", en: "KEBUKE", d: "熟成紅茶|麗春紅茶|胭脂紅茶|熟檸紅茶|金蜜熟成|雪藏紅茶|春芽綠茶|春檸綠茶|茶花輕焙烏龍|茶花烏龍梅|茶花烏龍多多|熟成冷露|雪花冷露|胭脂冷露|春芽冷露|檸檬冷露|金蜜檸檬|春梅冰茶|熟成奶茶|胭脂奶茶|春芽奶茶|白玉奶茶|雪藏奶茶|熟成歐蕾|胭脂歐蕾|白玉歐蕾|冷露歐蕾|金蜜歐蕾|茶花烏龍厚乳|胭脂多多" },
+  { id: "dejeng", zh: "得正", en: "Dejeng", d: "紅茶|綠茶|春烏龍|輕烏龍|焙烏龍|緋烏龍|奶茶|焙烏龍奶茶|珍珠奶茶|黃金珍珠奶綠|烘吉奶茶|檸檬春烏龍|香橙春烏龍|甘蔗春烏龍|青梅春烏龍|優酪春烏龍|雙柚金烏龍|紅茶鮮奶|輕烏龍鮮奶|焙烏龍鮮奶|緋烏龍鮮奶|烘吉鮮奶|芝士奶蓋春烏龍|芝士奶蓋焙烏龍|芝士奶蓋緋烏龍|芝士奶蓋阿華田|芝士奶蓋烘吉茶" },
+  { id: "wootea", zh: "五桐號", en: "WooTea", d: "經典五桐茶|杏仁凍五桐茶|一把青茶|茉莉香片|老實人紅茶|清香烏龍|玄米蕎麥|濃煮拿鐵|綠茶凍濃煮拿鐵|鐵觀音拿鐵|玄米蕎麥拿鐵|茶花烏龍拿鐵|濃煮奶茶|最完美手沖泰奶|珍珠奶茶|粉粿青檸冬瓜|農榨青檸冬瓜|老鹽梅子|青梅烏龍凍飲|柚香荔枝凍飲|山形蜜桃凍飲|桂花烏龍凍飲|紅柚青茶凍飲|麝香葡萄粉粿烏龍" },
+  { id: "guiji", zh: "龜記茗品", en: "Guiji", d: "極品紅茶|翡翠綠茶|青四季春|三韻紅萱|三十三茶王|碎銀普洱茶|花沫烏龍|翡翠雷夢|柳丁翡翠|蘋果紅萱|蜜桃烏龍|紅柚翡翠|紫葡三韻紅|紫葡蘆薈春|紅柚紫葡凍飲|阿源楊桃綠茶|阿源楊桃紅茶|冬瓜雷夢|楊桃雷夢|甘蔗四季春|冬瓜茶王|蜂蜜雷夢|梅好翡翠綠|梅好三韻紅凍飲|極品奶茶|翡翠奶茶|茶王奶茶|碎銀普洱奶茶|珍珠奶茶|蜂蜜奶茶|極品鮮乳茶|翡翠鮮乳茶|龜記濃乳茶|冬瓜鮮乳|茶王鮮乳茶|巧克鮮乳茶|碎銀普洱鮮乳|冷萃抹茶王|抹茶王鮮乳|抹茶燕麥乳" },
+  { id: "macu", zh: "麻古茶坊", en: "Macu Tea", d: "芝芝葡萄果粒|芝芝金萱雙Q|芝芝烏龍雙Q|芝芝翡翠柳橙|翡翠柳橙|百香雙Q果|葡萄果粒波波|巨峰葡萄冰沙|濃厚芋泥鮮奶|波霸紅茶拿鐵|玫瑰紅茶拿鐵|高山金萱鮮奶|多多綠茶|梅子冰茶|高山金萱茶|紅萱烏龍|翡翠綠茶|阿薩姆紅茶|蕎麥綠寶石|金萱雙Q|紅萱雙Q|開心果椰水|開心果可可" },
+  { id: "truedan", zh: "珍煮丹", en: "TrueDan", d: "黑糖珍珠鮮奶|黑糖珍珠厚鮮奶|黑糖布蕾珍珠鮮奶|黑糖綿芋鮮奶|黑糖鮮奶|黑糖粉粿鮮奶|黑糖仙草鮮奶|手熬黑糖檸檬|手熬黑糖冬瓜茶|黑糖檸檬冬瓜|不知春|蜜夏紅|雲霧烏龍|復刻紅茶|木梨茉莉|一包蕎麥|山茶花採蜜青茶|西瓜烏龍|水蜜桃烏龍|多多綠|蜂蜜菊花茶|青檸桂花釀粿粿|山茶花採蜜檸檬桂花|百香翡翠|百香雙響|珍珠奶茶|煮母奶茶|茉白奶綠|手採烏龍奶|芋珍雙Q奶茶|泰泰鮮奶茶|波波粿粿鮮奶茶|布蕾紅茶拿鐵|十份芋芋鮮奶|姍姍紅茶拿鐵|琥珀烏龍拿鐵" },
+  { id: "hechalou", zh: "鶴茶樓", en: "He Cha Lou", d: "鶴頂紅茶|綺夢紅茶|舶來紅茶|藝伎紅茶|蘭香綠茶|桂香烏龍茶|金萱青茶|蜜桃藝伎紅茶|鶴頂那堤|舶來那堤|藝伎那堤|綺夢那堤|桂香烏龍那堤|神濃氏那堤|鶴頂紅茶燕麥奶|綺夢珍珠那堤|杏仁凍桂香烏龍茶|紅茶凍奶茶|鴛鴦凍奶茶|泰式奶茶凍泰奶|芝麻糊凍鶴頂那堤|冬瓜菊花粉粿桂香烏龍茶|蕎麥粉粿蕎麥茶|古早味紅茶粉粿奶茶|塩選牛奶糖奶蓋綠茶|塩選牛奶糖奶蓋蕎麥茶|杏仁奶蓋桂香烏龍茶|復刻奶茶|泰式奶茶|復刻波霸奶茶|883蕎麥茶王|883蕎麥茶王杏仁凍|883蕎麥茶王那堤|青檸蘭香綠茶|蘋果鶴頂紅茶|柳丁蘭香綠茶|荔枝鶴頂紅茶|鶴氏姥姥水果茶" },
+  { id: "aniceholiday", zh: "一沐日", en: "A Nice Holiday", d: "輕香烏龍綠|糯米香茶|島韻紅茶|炭培烏龍|油切蕎麥茶|手採高山青|烏龍綠奶茶|糯香奶茶|粉粿黑糖奶茶|黃金蕎麥奶茶|逮丸奶茶|極黑芝麻奶茶|島韻紅奶茶|烏龍奶茶|高山青奶茶|嫩仙草奶茶|奶蓋烏龍綠|奶蓋糯香茶|奶蓋島韻紅|奶蓋烏龍茶|奶蓋蕎麥茶|奶蓋高山青|酸梅湯烏龍綠|輕檸烏龍綠|糯香檸檬茶|粉粿桂花檸檬|粉粿黑糖檸檬|荔枝烏龍|荔枝蘆薈|檸檬紅茶|檸檬高山青|桂花蕎麥茶|牡丹紅柚|粉粿牡丹紅柚|牡丹高山青|牡丹蕎麥茶|粉粿牡丹檸檬|烏龍綠鮮奶茶|糯香鮮奶茶|蕎麥鮮奶茶|烏龍鮮奶茶|冬瓜紅茶|冬瓜青茶|冬瓜檸檬|冬瓜仙草蜜|冬瓜蕎麥茶|冬瓜烏龍茶" }
+];
+FUN_SHOPS.forEach(s => { s.list = s.d.split("|"); });
+
+// 好運話：飲料之神（神明對信徒）和耶誕老人各 60 句，和抽到哪一杯無關，隨機給
+const FUN_LINES = {
+  god: {
+    zh: ["信徒啊，這杯喝下去，今天的好運會自己找上門，你只要負責開心就好。", "本神已在杯底加持，吸到最後一口，煩惱也一起吸光光。", "我親愛的信徒，今天的你值得一杯不打折的快樂。", "喝吧！本神保佑你今天不排隊、不塞車、不被老闆點名。", "這杯是神諭，不是建議——快去買，好運在等你。", "信徒啊，冰塊會融化，但本神對你的照顧不會。", "本神掐指一算：你今天的笑容額度，已經幫你加滿。", "吸管插下去的那一刻，就是轉運開始的那一刻。", "別擔心，本神已幫你把壞運氣調成微糖去冰了。", "信徒你辛苦了，這杯是本神請你的（錢還是要自己付喔）。", "今日神諭：先喝一口，再做決定，結果會比你想的好。", "本神看見你的努力了，這杯是給認真生活的你的獎勵。", "喝完這杯，你會發現今天其實沒那麼難。", "信徒啊，好運跟珍珠一樣，一顆一顆都會來到你身邊。", "本神宣布：今天你就是全場最幸運的那個人。", "杯子搖一搖，霉運跑光光，好事排排站。", "這杯喝下去，桃花、財運、好心情，本神一次幫你點滿。", "信徒啊，本神偷偷告訴你：今天的轉角有驚喜。", "喝飲料是小確幸，被本神眷顧是大確幸。", "本神已在雲端蓋章：此信徒今日諸事順利。", "煩惱是常溫的，好運是冰涼的，選好運吧！", "信徒啊，今天少想一點，多喝一口，答案自然浮上來。", "本神保佑你：Wi-Fi 滿格、電量充足、心情滿分。", "這不是普通的飲料，是本神親手調配的好運特調。", "你最近太累了，本神命令你：坐下來，好好喝完這杯。", "信徒啊，今天的你閃閃發亮，本神在天上都看得到。", "吸一口好運，吐一口壓力，重複到杯子空為止。", "本神算過了，這杯跟你的八字超合。", "喝了這杯，今天遇到的人都會對你特別溫柔。", "信徒啊，好運不會遲到，它只是在路上買飲料。", "本神賜你一杯勇氣，想做的事今天就去做吧！", "這杯喝完，記得對鏡子裡的自己說：我好棒。", "本神在此，誰敢讓我的信徒不開心？", "今天的運勢：甜度剛好，冰塊剛好，一切都剛好。", "信徒啊，你的願望本神收到了，正在排單處理中。", "喝下這杯，小人退散，貴人報到。", "本神保佑你今天的錢包，進的比出的多。", "每一口都是本神的祝福，請慢慢享用。", "信徒啊，失去的會以更好的樣子回來，先喝一口吧。", "本神特准：今天可以對自己好一點，再加一顆布丁也行。", "這杯是你的幸運符，喝完杯子也別急著丟，多看兩眼。", "本神看好你！今天的你，做什麼都會被看見。", "信徒啊，雨會停，杯會空，好事會來。", "本神已幫你把今天調成「順順的」模式。", "喝完這杯，桃花運會像奶蓋一樣，綿綿密密。", "你今天的任務只有一個：開心喝完這杯，其他交給本神。", "信徒啊，你不是運氣不好，只是好運還在搖杯中。", "本神偷偷加了一份好人緣，不用另外付費。", "這杯喝下去，考試、工作、感情，通通過關。", "本神在杯緣寫了你的名字：今天的主角就是你。", "信徒啊，再小的好事也值得慶祝，就從這杯開始。", "本神保佑你：今天說的話都有人聽，做的事都有人懂。", "好運是會傳染的，喝完記得分一點給身邊的人。", "信徒啊，本神最喜歡看你笑，快去買來喝吧。", "這杯是轉運杯，喝完轉個身，世界都亮了。", "本神宣布：你的煩惱今日公休。", "慢慢喝，好運不會跑，它今天整天都跟著你。", "信徒啊，你值得被好好對待，就從這杯開始寵自己。", "本神已幫你求好：今天遇到的每個路口都是綠燈。", "喝完這杯，你就是本神認證的幸運兒，請持證上崗。"],
+    en: ["Dear believer, drink this and good luck will find its own way to you. Your only job is to smile.", "I've blessed the bottom of this cup. Sip to the last drop and your worries go with it.", "My dear believer, today you deserve a cup of joy, no discounts.", "Drink up! I bless you with no queues, no traffic and no boss calling your name today.", "This is an oracle, not a suggestion. Go get it; luck is waiting.", "Ice melts, believer, but my care for you never will.", "I've done the math: your smile quota for today is now full.", "The moment your straw goes in is the moment your luck turns.", "Relax. I've set your bad luck to less sugar, no ice.", "You've worked hard, believer. This one's on me (you still pay, though).", "Today's oracle: take a sip first, then decide. It'll go better than you think.", "I've seen how hard you try. This cup is your reward for living earnestly.", "After this cup, you'll find today isn't so hard after all.", "Luck is like boba, believer: one pearl at a time, it all comes to you.", "I hereby declare you the luckiest person in the room today.", "Shake the cup, shake off the bad luck, and line up the good stuff.", "One sip and I'll max out your love life, your wallet and your mood.", "A little secret from me, believer: there's a surprise around the corner today.", "A drink is a small joy; being blessed by me is a big one.", "I've stamped it in the clouds: this believer has a smooth day ahead.", "Worries are room temperature, luck is ice cold. Choose luck!", "Think a little less today and sip a little more; the answer will float up.", "I bless you with full Wi-Fi, a full battery and a full heart.", "This isn't just a drink. It's my personal lucky blend.", "You've been so tired lately. I command you: sit down and finish this cup.", "You're shining today, believer. I can see it from up here.", "Breathe in luck, breathe out stress. Repeat until the cup is empty.", "I checked: this cup and your stars are a perfect match.", "Drink this, and everyone you meet today will be extra kind to you.", "Luck is never late, believer. It's just stopped to buy a drink.", "I grant you a cup of courage. Whatever you want to do, do it today!", "When you finish, tell the person in the mirror: I'm amazing.", "I'm right here. Who dares make my believer unhappy?", "Today's forecast: sweetness just right, ice just right, everything just right.", "Your wish has been received, believer. It's in the queue and being prepared.", "Drink this: troublemakers retreat, helpers arrive.", "I bless your wallet today: more coming in than going out.", "Every sip is my blessing. Please enjoy it slowly.", "What you lost will come back in a better form, believer. Take a sip first.", "Special permission: be extra nice to yourself today. Add a pudding, even.", "This cup is your lucky charm. Don't toss it too fast; admire it a bit.", "I believe in you! Whatever you do today, you'll be seen.", "The rain will stop, the cup will empty, and good things will come.", "I've switched your day to smooth mode.", "After this cup, romance will come soft and fluffy, like milk foam.", "Your only task today: enjoy this cup. Leave the rest to me.", "You're not unlucky, believer. Your luck is just still being shaken.", "I slipped in extra charm for free. No add-on charge.", "Drink this and pass it all: exams, work and love.", "I wrote your name on the rim: today, you're the main character.", "Even the smallest good news deserves a celebration. Start with this cup.", "I bless you: today your words will be heard and your work understood.", "Luck is contagious. Share a little with the people around you.", "I love seeing you smile, believer. Go get your drink!", "This is a turn-your-luck cup. Finish it, turn around, and the world lights up.", "I hereby announce: your worries are closed for the day.", "Sip slowly. Luck isn't going anywhere; it's with you all day.", "You deserve to be treated well, believer. Start by spoiling yourself with this cup.", "I've put in a word for you: may every light you meet today turn green.", "Finish this and you're officially certified lucky. Please carry your license."]
+  },
+  santa: {
+    zh: ["Ho ho ho！這杯是我從北極帶來的，裡面裝滿了雙倍的好運。", "乖孩子，今年你表現很好，這杯就是你的提前禮物。", "我的麋鹿說，喝這杯的人，明年會一路順風。", "Ho ho！雪花會融化，但我送你的好運會一直留著。", "我已經把你放進「乖孩子名單」第一頁囉！", "這杯喝下去，煩惱就像煙囪裡的煙，咻——飛走了。", "孩子，今年辛苦了，耶誕老人給你一個大大的擁抱。", "我的雪橇已經載滿好運，正在往你家出發。", "喝完這杯，願望清單上的事，會一件一件實現。", "Ho ho ho！這杯的熱量不算，因為是耶誕節。", "小精靈們連夜趕工，就為了幫你準備今天的好心情。", "襪子掛好了嗎？明天早上，好運會塞滿它。", "這杯是雙倍祝福：一倍給你，一倍給你愛的人。", "乖孩子，今天就算下雪，你的心也會暖呼呼的。", "我的鈴鐺一響，壞運氣就嚇跑啦！", "Ho ho！喝完這杯，你就是今年最閃亮的那顆星。", "耶誕老人偷偷說：你的禮物比你想的還要大。", "今年的雪人都在幫你加油呢！", "喝這杯的時候，記得許個願，我在聽喔。", "我的魯道夫用紅鼻子幫你照亮了前面的路。", "Ho ho ho！薑餅人都羨慕你今天的好運氣。", "孩子，你的善良我都記在本子上了，好事一定會來。", "這杯喝完，明年的你會感謝今天的自己。", "我從煙囪爬下來，就是為了告訴你：你很棒！", "今晚的星星特別亮，因為它們在替你開心。", "Ho ho！好運已打包完成，請注意查收。", "乖孩子，今年的遺憾就留給今年，明年只有好事。", "這杯有肉桂香，也有我滿滿的祝福。", "我的小精靈說，你笑起來比耶誕燈還漂亮。", "喝完這杯，桃花會像雪片一樣飄過來。", "Ho ho ho！今年的乖孩子獎，頒給你！", "耶誕老人保佑你：明年荷包滿滿，像我的禮物袋一樣。", "這杯喝下去，暖到心裡，冷風都不敢靠近你。", "孩子，願望不怕大，我的雪橇裝得下。", "我把最亮的那顆裝飾球，掛在你的好運樹上了。", "Ho ho！你今天的運氣，比在禮物裡找到金幣還好。", "喝完這杯，記得給身邊的人一個耶誕擁抱。", "乖孩子，你不需要完美，你已經很值得被愛了。", "麋鹿們投票通過：今天的你最可愛。", "這杯是暖暖包，也是幸運符，請隨身攜帶。", "Ho ho ho！明年的好運，我先幫你預約好了。", "我在北極都聽到你的願望了，正在努力準備中。", "喝下這杯，壞心情會被雪橇載走，再也不回來。", "孩子，今年你學會的勇敢，就是最好的禮物。", "小精靈幫你多包了一份好人緣，記得拆開喔。", "Ho ho！耶誕節的魔法，今天全部借給你用。", "這杯喝完，你會在意想不到的地方收到驚喜。", "乖孩子，壓力放進襪子裡，交給我帶走吧。", "我的禮物袋裡，有一份是專門為你準備的。", "Ho ho ho！今年的雪特別甜，像你的這杯飲料。", "願你的明年像耶誕樹一樣，閃閃發亮、步步高升。", "孩子，你的努力我都看見了，獎勵正在路上。", "喝完這杯，今晚會做個甜甜的好夢。", "Ho ho！我把「順利」兩個字，綁在你的禮物上了。", "耶誕老人特准：今天可以多吃一塊蛋糕。", "這杯是雙重好運，飲料之神一份，我一份。", "乖孩子，鈴聲響起的時候，就是好運到了。", "Ho ho ho！你就是我今年最想送禮物的人。", "喝下這杯，冬天也會變得溫柔。", "祝你耶誕快樂，也祝你天天都像過節一樣快樂！"],
+    en: ["Ho ho ho! I brought this cup all the way from the North Pole, filled with double luck.", "You've been good this year, so this cup is your early present.", "My reindeer say whoever drinks this will have smooth sailing next year.", "Ho ho! Snowflakes melt, but the luck I give you stays.", "I've put you on the first page of the Nice List!", "Drink this and your worries float away like smoke up the chimney.", "You've worked hard this year. Here's a big hug from Santa.", "My sleigh is loaded with luck and heading to your house.", "After this cup, the things on your wish list will come true one by one.", "Ho ho ho! Calories don't count in this cup. It's Christmas.", "My elves worked all night just to make your good mood today.", "Is your stocking hung? Tomorrow morning, luck will fill it up.", "This is a double blessing: one for you, one for someone you love.", "Even if it snows today, your heart will stay toasty warm.", "When my bells ring, bad luck runs away!", "Ho ho! After this cup, you'll be this year's brightest star.", "Santa's secret: your present is bigger than you think.", "All the snowmen are cheering for you this year!", "Make a wish while you drink. I'm listening.", "Rudolph lit up the road ahead for you with his red nose.", "Ho ho ho! Even the gingerbread men envy your luck today.", "I've written your kindness in my book. Good things are coming.", "Finish this cup, and next year's you will thank today's you.", "I climbed down the chimney just to tell you: you're wonderful!", "The stars are extra bright tonight because they're happy for you.", "Ho ho! Your luck has been packed and shipped. Please check your door.", "Leave this year's regrets in this year. Next year holds only good things.", "This cup smells of cinnamon and is full of my best wishes.", "My elves say your smile is prettier than the Christmas lights.", "After this cup, romance will drift your way like snowflakes.", "Ho ho ho! This year's Nice Kid Award goes to you!", "Santa's blessing: may your wallet be as full as my sack next year.", "This cup warms you to the heart. Cold winds won't dare come near.", "No wish is too big. My sleigh has room.", "I hung the shiniest bauble on your lucky tree.", "Ho ho! Your luck today beats finding a gold coin in your present.", "After this cup, give someone near you a Christmas hug.", "You don't need to be perfect. You already deserve to be loved.", "The reindeer voted: you're the cutest one today.", "This cup is a hand warmer and a lucky charm. Keep it close.", "Ho ho ho! I've already booked next year's luck for you.", "I heard your wish all the way from the North Pole. I'm working on it.", "Drink this and the sleigh will carry your bad mood away for good.", "The courage you found this year is the best present of all.", "My elves wrapped an extra helping of good friends for you. Open it!", "Ho ho! I'm lending you all of Christmas's magic today.", "After this cup, a surprise will reach you somewhere unexpected.", "Put your stress in your stocking. I'll take it away for you.", "There's a present in my sack made just for you.", "Ho ho ho! The snow is extra sweet this year, just like your drink.", "May your next year sparkle like a Christmas tree and keep growing taller.", "I've seen all your effort. Your reward is on its way.", "After this cup, you'll have sweet dreams tonight.", "Ho ho! I tied \"everything goes smoothly\" onto your present.", "Santa's special permission: have an extra slice of cake today.", "This is double luck: one share from the Drink Deity, one from me.", "When you hear the bells ring, that's your luck arriving.", "Ho ho ho! You're the one I most want to give a present to this year.", "Drink this and even winter turns gentle.", "Merry Christmas! May every day feel like a holiday."]
+  }
+};
+
+// 耶誕老人是隱藏彩蛋：第一次抽完飲料之神後才會問，答應了才出現切換鈕（記在這台裝置上）
+const FUN = { santa: !!store.get("fun.santa", false), mode: "god", sel: new Set(), res: null, asked: false, busy: false, photo: null };
+FUN.mode = FUN.santa && store.get("fun.mode", "god") === "santa" ? "santa" : "god";
+FUN.sel = new Set((store.get("fun.sel", []) || []).filter(id => FUN_SHOPS.some(s => s.id === id)));
+const FUN_ART = { god: "cards/fun-god.webp", santa: "cards/fun-santa.webp" };
+const funShop = id => FUN_SHOPS.find(s => s.id === id);
+const funShopName = s => lang === "en" ? s.en : s.zh;
+const funLine = r => FUN_LINES[r.mode][lang === "en" ? "en" : "zh"][r.line];
+
+function renderFun() {
+  const santa = FUN.mode === "santa";
+  document.documentElement.setAttribute("data-fun", FUN.mode);
+  const seg = $("#funMode");
+  seg.hidden = !FUN.santa;
+  seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fmode === FUN.mode)));
+  const art = $("#funArt");
+  if (art.getAttribute("src") !== FUN_ART[FUN.mode]) art.src = FUN_ART[FUN.mode];
+  $("#funName").textContent = t(santa ? "fun.santa.name" : "fun.god.name");
+  $("#funLegend").textContent = t(santa ? "fun.santa.legend" : "fun.god.legend");
+  $("#funGo").textContent = t(santa ? "fun.drawSanta" : "fun.draw");
+  const all = FUN.sel.size === 0;
+  $("#funChips").innerHTML = `<button type="button" class="fun-chip" data-shop="" aria-pressed="${all}">${esc(t("fun.shops.all"))}</button>`
+    + FUN_SHOPS.map(s => `<button type="button" class="fun-chip" data-shop="${s.id}" aria-pressed="${!all && FUN.sel.has(s.id)}">${esc(funShopName(s))}</button>`).join("");
+  renderFunResult();
+}
+function renderFunResult() {
+  const box = $("#funResult"), r = FUN.res;
+  if (!r || r.mode !== FUN.mode) { box.hidden = true; box.replaceChildren(); return; }
+  const s = funShop(r.shop), santa = r.mode === "santa";
+  box.hidden = false;
+  box.innerHTML = `<div class="fun-card">
+    <span class="fun-r-eye">${esc(t(santa ? "fun.res.santa" : "fun.res.god"))}</span>
+    <p class="fun-r-shop">${esc(funShopName(s))}</p>
+    <p class="fun-r-drink">${esc(s.list[r.drink])}</p>
+    <p class="fun-r-line">${esc(t("fun.quote", { s: funLine(r) }))}</p>
+    <p class="fun-r-free">${esc(t("fun.free"))}</p>
+    ${lang === "en" ? `<p class="muted fun-r-note">${esc(t("fun.nameNote"))}</p>` : ""}
+    <div class="fun-r-btns">
+      <label class="btn fun-btn solid">${esc(t("fun.photo"))}<input type="file" accept="image/*" id="funFile" hidden></label>
+      <button type="button" class="btn fun-btn" data-fact="nophoto">${esc(t("fun.nophoto"))}</button>
+    </div>
+    <p class="muted fun-r-privacy">${esc(t("fun.privacy"))}</p>
+    <button type="button" class="fun-again" data-fact="again">${esc(t("fun.again"))}</button>
+  </div>`;
+}
+function setFunMode(mode) {
+  FUN.mode = mode; store.set("fun.mode", mode);
+  renderFun();
+}
+async function funDraw() {
+  if (FUN.busy) return;
+  const shops = FUN.sel.size ? FUN_SHOPS.filter(s => FUN.sel.has(s.id)) : FUN_SHOPS;
+  const pool = []; shops.forEach(s => s.list.forEach((_, i) => pool.push([s.id, i])));
+  if (!pool.length) return;
+  FUN.busy = true;
+  const go = $("#funGo"), hero = $("#funHero");
+  go.disabled = true; go.textContent = t(FUN.mode === "santa" ? "fun.drawingSanta" : "fun.drawing");
+  hero.classList.add("shaking");
+  await new Promise(r => setTimeout(r, matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 1300));
+  hero.classList.remove("shaking");
+  const [shop, drink] = pool[rnd(pool.length)];
+  FUN.res = { mode: FUN.mode, shop, drink, line: rnd(FUN_LINES[FUN.mode].zh.length) };
+  FUN.photo = null;
+  go.disabled = false; FUN.busy = false;
+  renderFun();
+  $("#funResult").scrollIntoView({ behavior: "smooth", block: "center" });
+  // 彩蛋：飲料之神抽完一次後，問要不要耶誕老人的雙重好運（這次開網頁只問一次）
+  if (FUN.mode === "god" && !FUN.santa && !FUN.asked) {
+    FUN.asked = true;
+    setTimeout(async () => {
+      if (!modal.hidden || document.documentElement.getAttribute("data-tab") !== "fun") return;
+      const a = await ask(t("fun.santaAsk"), [{ label: t("fun.santaNo"), value: "no" }, { label: t("fun.santaYes"), value: "yes", solid: true }], "l");
+      if (a !== "yes") return;
+      FUN.santa = true; store.set("fun.santa", true);
+      setFunMode("santa");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      toast(t("fun.santaToast"));
+    }, 1800);
+  }
+}
+async function funMakeShot() {
+  openShot(() => makeFunImage(), null, FUN.res.mode === "santa" ? "t" : "l", d => t("fun.file", { date: d }));
+}
+$("#funMode").addEventListener("click", e => { const b = e.target.closest("[data-fmode]"); if (b && b.dataset.fmode !== FUN.mode) setFunMode(b.dataset.fmode); });
+$("#funChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-shop]"); if (!b) return;
+  const id = b.dataset.shop;
+  if (!id) FUN.sel.clear();
+  else if (FUN.sel.has(id)) FUN.sel.delete(id);
+  else FUN.sel.add(id);
+  if (FUN.sel.size === FUN_SHOPS.length) FUN.sel.clear(); // 全選就等於全部混在一起
+  store.set("fun.sel", [...FUN.sel]);
+  renderFun();
+});
+$("#funGo").addEventListener("click", funDraw);
+$("#funResult").addEventListener("click", e => {
+  const b = e.target.closest("[data-fact]"); if (!b) return;
+  if (b.dataset.fact === "again") { FUN.res = null; renderFunResult(); funDraw(); }
+  else if (b.dataset.fact === "nophoto") { FUN.photo = null; funMakeShot(); }
+});
+$("#funResult").addEventListener("change", async e => {
+  if (e.target.id !== "funFile") return;
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  // 照片只在這台手機的瀏覽器裡處理，不會上傳
+  const url = URL.createObjectURL(f);
+  try { FUN.photo = await loadImg(url); funMakeShot(); }
+  catch (err) { toast(t("fun.photoFail")); }
+  finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
+});
+
+async function makeFunImage() {
+  const r = FUN.res, santa = r.mode === "santa", s = funShop(r.shop), en = lang === "en";
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const F = { serif: `"Noto Serif TC", serif`, latin: `"Cormorant Garamond", "Noto Serif TC", serif` };
+  const C = santa
+    ? { bg1: "#9a2228", bg2: "#3a0a0f", ink: "#fff5e6", dim: "#f3cfa5", acc: "#f2c46b", ray: "255,226,170", frameOut: "#1f6b45", frameIn: "#fff5e6", stamp: "#1f6b45" }
+    : { bg1: "#fdf5e8", bg2: "#efd6b4", ink: "#5a3a22", dim: "#946b4b", acc: "#b97a2e", ray: "255,206,120", frameOut: "#c8954a", frameIn: "#fff9ef", stamp: "#b8342e" };
+  const title = t(santa ? "fun.img.santa" : "fun.img.god"), drink = s.list[r.drink], line = t("fun.quote", { s: funLine(r) });
+  const allText = title + funShopName(s) + drink + line + t("fun.free") + t("fun.img.brand") + t(santa ? "fun.img.stampSanta" : "fun.img.stampGod");
+  if (document.fonts && document.fonts.load) await Promise.all([`700 60px ${F.serif}`, `400 34px ${F.serif}`, `600 34px ${F.latin}`].map(f => document.fonts.load(f, allText).catch(() => {})));
+  const art = await loadImg(FUN_ART[r.mode]).catch(() => null);
+  const godArt = santa ? await loadImg(FUN_ART.god).catch(() => null) : art;
+
+  // 背景、光芒
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg1); g.addColorStop(1, C.bg2); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const box = { x: 130, y: 160, w: 820, h: 640 }; box.cx = box.x + box.w / 2; box.cy = box.y + box.h / 2;
+  x.save(); x.translate(box.cx, box.cy);
+  for (let i = 0; i < 28; i++) { x.rotate(Math.PI * 2 / 28); x.beginPath(); x.moveTo(0, 0); x.lineTo(-70, -900); x.lineTo(70, -900); x.closePath(); x.fillStyle = `rgba(${C.ray},${i % 2 ? .16 : .06})`; x.fill(); }
+  x.restore();
+  g = x.createRadialGradient(box.cx, box.cy, 60, box.cx, box.cy, 640); g.addColorStop(0, `rgba(${C.ray},.75)`); g.addColorStop(1, `rgba(${C.ray},0)`);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const snow = n => { for (let i = 0; i < n; i++) { x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 2 + Math.random() * 5, 0, Math.PI * 2); x.fillStyle = `rgba(255,255,255,${.35 + Math.random() * .5})`; x.fill(); } };
+  if (santa) snow(150);
+
+  // 標題
+  x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = C.ink;
+  x.font = `700 ${en ? 62 : 58}px ${en ? F.latin : F.serif}`; x.fillText(title, W / 2, 112);
+  const star = (cx, cy, r, col) => { x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * .32 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); x.fillStyle = col; x.fill(); };
+  const tw = x.measureText(title).width; star(W / 2 - tw / 2 - 40, 92, 18, C.acc); star(W / 2 + tw / 2 + 40, 92, 18, C.acc);
+
+  // 照片框
+  rrect(x, box.x - 18, box.y - 18, box.w + 36, box.h + 36, 46); x.fillStyle = C.frameOut; x.fill();
+  rrect(x, box.x - 8, box.y - 8, box.w + 16, box.h + 16, 38); x.fillStyle = C.frameIn; x.fill();
+  if (santa) { // 拐杖糖邊框的紅色斜紋
+    x.save(); rrect(x, box.x - 18, box.y - 18, box.w + 36, box.h + 36, 46); rrect(x, box.x - 8, box.y - 8, box.w + 16, box.h + 16, 38); x.clip("evenodd");
+    x.strokeStyle = "#c8282f"; x.lineWidth = 14; for (let i = -box.h; i < box.w + box.h; i += 36) { x.beginPath(); x.moveTo(box.x + i, box.y - 30); x.lineTo(box.x + i - box.h - 60, box.y + box.h + 30); x.stroke(); }
+    x.restore();
+  }
+  x.save(); rrect(x, box.x, box.y, box.w, box.h, 30); x.clip();
+  if (FUN.photo) {
+    const p = FUN.photo, sc = Math.max(box.w / p.naturalWidth, box.h / p.naturalHeight), pw = p.naturalWidth * sc, ph = p.naturalHeight * sc;
+    x.drawImage(p, box.cx - pw / 2, box.cy - ph / 2, pw, ph);
+    g = x.createRadialGradient(box.cx, box.cy, box.h * .35, box.cx, box.cy, box.w * .72); g.addColorStop(0, `rgba(${C.ray},0)`); g.addColorStop(1, `rgba(${C.ray},.55)`);
+    x.fillStyle = g; x.fillRect(box.x, box.y, box.w, box.h);
+    if (santa) snow(0);
+  } else {
+    g = x.createRadialGradient(box.cx, box.cy, 40, box.cx, box.cy, box.w * .7);
+    g.addColorStop(0, santa ? "#c23a3f" : "#fffaf0"); g.addColorStop(1, santa ? "#5c1016" : "#f3dcb8");
+    x.fillStyle = g; x.fillRect(box.x, box.y, box.w, box.h);
+    x.save(); x.translate(box.cx, box.cy);
+    for (let i = 0; i < 20; i++) { x.rotate(Math.PI / 10); x.beginPath(); x.moveTo(0, 0); x.lineTo(-40, -600); x.lineTo(40, -600); x.closePath(); x.fillStyle = `rgba(${C.ray},${i % 2 ? .22 : .08})`; x.fill(); }
+    x.restore();
+    if (art) { const sz = 540; x.drawImage(art, box.cx - sz / 2, box.cy - sz / 2 + 10, sz, sz); }
+  }
+  x.restore();
+  if (santa) { for (let i = 0; i < 40; i++) { x.beginPath(); x.arc(box.x + Math.random() * box.w, box.y + Math.random() * box.h, 2 + Math.random() * 4, 0, Math.PI * 2); x.fillStyle = `rgba(255,255,255,${.5 + Math.random() * .4})`; x.fill(); } }
+  // 閃光
+  for (let i = 0; i < 16; i++) {
+    const side = i % 4, k = Math.random();
+    const px = side === 0 ? box.x + k * box.w : side === 1 ? box.x + box.w : side === 2 ? box.x + k * box.w : box.x;
+    const py = side === 0 ? box.y : side === 1 ? box.y + k * box.h : side === 2 ? box.y + box.h : box.y + k * box.h;
+    star(px + (Math.random() - .5) * 40, py + (Math.random() - .5) * 40, 10 + Math.random() * 18, i % 3 ? "#fff8e0" : C.acc);
+  }
+  // 有照片時，把神明／耶誕老人放在照片旁邊
+  if (FUN.photo && santa && art) { const sz = 360; x.drawImage(art, W - sz - 18, box.y + box.h - sz + 70, sz, sz); }
+  if (FUN.photo && godArt) { const sz = santa ? 200 : 250; x.drawImage(godArt, 26, box.y + box.h - sz + 60, sz, sz); }
+  // 印章
+  x.save(); x.translate(box.x + box.w - 70, box.y + 66); x.rotate(-.22);
+  x.beginPath(); x.arc(0, 0, 84, 0, Math.PI * 2); x.fillStyle = C.stamp; x.globalAlpha = .92; x.fill(); x.globalAlpha = 1;
+  x.beginPath(); x.arc(0, 0, 72, 0, Math.PI * 2); x.strokeStyle = "#fff5e6"; x.lineWidth = 4; x.stroke();
+  const st = t(santa ? "fun.img.stampSanta" : "fun.img.stampGod").split("\n");
+  x.fillStyle = "#fff5e6"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = `700 ${en ? 28 : 38}px ${en ? F.latin : F.serif}`;
+  st.forEach((l, i) => x.fillText(l, 0, (i - (st.length - 1) / 2) * (en ? 32 : 44)));
+  x.restore();
+
+  // 文字
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
+  let y = box.y + box.h + 86;
+  x.fillStyle = C.acc; x.font = `600 36px ${F.serif}`; x.fillText(funShopName(s), W / 2, y);
+  x.fillStyle = C.ink; x.font = `700 64px ${F.serif}`;
+  wrapText(x, drink, 940).slice(0, 2).forEach(l => { y += 78; x.fillText(l, W / 2, y); });
+  x.font = `400 ${en ? 32 : 34}px ${F.serif}`; y += 18;
+  const bl = wrapText(x, line, 920); const lh = 50;
+  bl.slice(0, 3).forEach(l => { y += lh; x.fillText(l, W / 2, y); });
+  x.fillStyle = C.dim; x.font = `400 27px ${F.serif}`; y += 54; x.fillText(t("fun.free"), W / 2, Math.min(y, H - 82));
+  x.font = `500 23px ${F.serif}`; x.globalAlpha = .85; x.fillText(t("fun.img.brand"), W / 2, H - 34); x.globalAlpha = 1;
+  return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("toBlob")), "image/png"));
+}
+
 /* ================= tabs ================= */
-const TABS = ["home", "tarot", "lots", "services"];
+const TABS = ["home", "tarot", "lots", "fun", "services"];
 function setTab(tab) {
   document.documentElement.setAttribute("data-tab", tab);
   document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
