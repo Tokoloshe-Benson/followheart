@@ -941,6 +941,14 @@ details.panel[open] > summary::after { content: "－"; }
 .fun-r-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
 .fun-btn { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 40%, transparent); cursor: pointer; }
 .fun-btn.solid { background: var(--fun-chip-on); border-color: var(--fun-chip-on); color: var(--fun-chip-on-fg); }
+.fun-hist-list { display: grid; gap: 8px; }
+.fun-h { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--ctl-line); background: var(--ctl-bg); color: var(--fg); text-align: left; cursor: pointer; }
+.fun-h[aria-pressed="true"] { border-color: var(--fun-acc); box-shadow: inset 0 0 0 1px var(--fun-acc); }
+.fun-h-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.fun-h-shop { font-size: .76rem; color: var(--fg-dim); }
+.fun-h-drink { font-weight: 600; line-height: 1.35; }
+.fun-h-tag { flex: none; font-size: .72rem; padding: 2px 9px; border-radius: 999px; background: #1f6b45; color: #fff4e2; }
+.fun-h-now { flex: none; font-size: .72rem; color: var(--fun-acc); letter-spacing: .1em; }
 .fun-again { margin-top: 4px; padding: 6px 10px; border: 0; background: none; color: var(--fun-acc); text-decoration: underline; text-underline-offset: 4px; }
 </style>
 
@@ -1240,6 +1248,11 @@ details.panel[open] > summary::after { content: "－"; }
 
     <div id="funResult" aria-live="polite" hidden></div>
 
+    <section class="fun-hist" id="funHist" hidden>
+      <p class="fun-label"><span data-i18n="fun.hist.label">最近抽到的</span> <span class="muted" data-i18n="fun.hist.hint">點一下就能換回那一杯做分享圖</span></p>
+      <div class="fun-hist-list" id="funHistList"></div>
+    </section>
+
     <p class="footnote" data-i18n="fun.disclaimer">本功能為趣味創作，與各飲料品牌無關；實際品項以門市為準。</p>
   </section>
 
@@ -1358,6 +1371,11 @@ const I18N = {
     "fun.photo": "用我的照片做分享圖",
     "fun.nophoto": "不用照片，直接做",
     "fun.privacy": "照片只在你的手機裡處理，不會上傳。",
+    "fun.keep": "最近抽到的 5 杯會記在這支手機上，買到之後再回來拍照做圖也可以。",
+    "fun.hist.label": "最近抽到的",
+    "fun.hist.hint": "點一下就能換回那一杯做分享圖",
+    "fun.hist.santa": "耶誕",
+    "fun.hist.now": "目前這杯",
     "fun.photoFail": "這張照片讀不出來，換一張試試看",
     "fun.again": "再抽一次",
     "fun.santaAsk": "想不想要耶誕老人給予你的雙重好運呢？",
@@ -1875,6 +1893,11 @@ const I18N = {
     "fun.photo": "Make a share image with my photo",
     "fun.nophoto": "Make it without a photo",
     "fun.privacy": "Your photo is processed only on your device. It's never uploaded.",
+    "fun.keep": "Your last 5 drinks are saved on this phone, so you can come back after buying one to make your photo card.",
+    "fun.hist.label": "Recent drinks",
+    "fun.hist.hint": "Tap one to switch back and make its card",
+    "fun.hist.santa": "Santa",
+    "fun.hist.now": "Current",
     "fun.photoFail": "Couldn't read that photo. Try another one.",
     "fun.again": "Draw again",
     "fun.santaAsk": "Would you like Santa to give you double luck?",
@@ -4094,10 +4117,27 @@ const FUN_LINES = {
   }
 };
 
+function funShopRaw(id) { return FUN_SHOPS.find(s => s.id === id); }
 // 耶誕老人是隱藏彩蛋：第一次抽完飲料之神後才會問，答應了才出現切換鈕（記在這台裝置上）
 const FUN = { santa: !!store.get("fun.santa", false), mode: "god", sel: new Set(), res: null, asked: false, busy: false, photo: null };
 FUN.mode = FUN.santa && store.get("fun.mode", "god") === "santa" ? "santa" : "god";
 FUN.sel = new Set((store.get("fun.sel", []) || []).filter(id => FUN_SHOPS.some(s => s.id === id)));
+// 抽到的飲料記在這台裝置上：最近 5 杯（飲料之神、耶誕老人混在一起），買完飲料再回來點那一杯就能拍照做圖
+// fun.cur 記每位守護者目前選的是哪一杯（用抽到的時間 at 當代號）
+// 同時存品名：以後菜單增減、順序變了，也能用名字找回原本那一杯
+const funValid = r => {
+  if (!r || !FUN_LINES[r.mode] || !funShopRaw(r.shop)) return null;
+  const list = funShopRaw(r.shop).d.split("|");
+  const i = list[r.drink] === r.name ? r.drink : list.indexOf(r.name);
+  if (i < 0 || !(r.line >= 0 && r.line < FUN_LINES[r.mode].zh.length)) return null;
+  return { ...r, drink: i };
+};
+const FUN_HIST_MAX = 5;
+FUN.hist = (store.get("fun.hist", []) || []).map(funValid).filter(r => r && r.at).slice(0, FUN_HIST_MAX);
+FUN.cur = store.get("fun.cur", {}) || {};
+const funPick = m => FUN.hist.find(r => r.mode === m && r.at === FUN.cur[m]) || FUN.hist.find(r => r.mode === m) || null;
+const funSave = () => { store.set("fun.hist", FUN.hist); store.set("fun.cur", FUN.cur); };
+FUN.res = funPick(FUN.mode);
 const FUN_ART = { god: "cards/fun-god.webp", santa: "cards/fun-santa.webp" };
 const funShop = id => FUN_SHOPS.find(s => s.id === id);
 const funShopName = s => lang === "en" ? s.en : s.zh;
@@ -4118,6 +4158,20 @@ function renderFun() {
   $("#funChips").innerHTML = `<button type="button" class="fun-chip" data-shop="" aria-pressed="${all}">${esc(t("fun.shops.all"))}</button>`
     + FUN_SHOPS.map(s => `<button type="button" class="fun-chip" data-shop="${s.id}" aria-pressed="${!all && FUN.sel.has(s.id)}">${esc(funShopName(s))}</button>`).join("");
   renderFunResult();
+  renderFunHist();
+}
+function renderFunHist() {
+  const box = $("#funHist");
+  box.hidden = FUN.hist.length < 2;
+  if (box.hidden) return;
+  $("#funHistList").innerHTML = FUN.hist.map(r => {
+    const s = funShop(r.shop), on = FUN.res && FUN.res.at === r.at;
+    return `<button type="button" class="fun-h" data-at="${r.at}" aria-pressed="${on}">
+      <span class="fun-h-txt"><span class="fun-h-shop">${esc(funShopName(s))}</span><span class="fun-h-drink">${esc(s.list[r.drink])}</span></span>
+      ${r.mode === "santa" ? `<span class="fun-h-tag">${esc(t("fun.hist.santa"))}</span>` : ""}
+      ${on ? `<span class="fun-h-now">${esc(t("fun.hist.now"))}</span>` : ""}
+    </button>`;
+  }).join("");
 }
 function renderFunResult() {
   const box = $("#funResult"), r = FUN.res;
@@ -4135,12 +4189,13 @@ function renderFunResult() {
       <label class="btn fun-btn solid">${esc(t("fun.photo"))}<input type="file" accept="image/*" id="funFile" hidden></label>
       <button type="button" class="btn fun-btn" data-fact="nophoto">${esc(t("fun.nophoto"))}</button>
     </div>
-    <p class="muted fun-r-privacy">${esc(t("fun.privacy"))}</p>
+    <p class="muted fun-r-privacy">${esc(t("fun.keep"))}<br>${esc(t("fun.privacy"))}</p>
     <button type="button" class="fun-again" data-fact="again">${esc(t("fun.again"))}</button>
   </div>`;
 }
 function setFunMode(mode) {
   FUN.mode = mode; store.set("fun.mode", mode);
+  FUN.res = funPick(mode); FUN.photo = null;
   renderFun();
 }
 async function funDraw() {
@@ -4155,7 +4210,9 @@ async function funDraw() {
   await new Promise(r => setTimeout(r, matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 1300));
   hero.classList.remove("shaking");
   const [shop, drink] = pool[rnd(pool.length)];
-  FUN.res = { mode: FUN.mode, shop, drink, line: rnd(FUN_LINES[FUN.mode].zh.length) };
+  FUN.res = { mode: FUN.mode, shop, drink, name: funShop(shop).list[drink], line: rnd(FUN_LINES[FUN.mode].zh.length), at: Date.now() };
+  FUN.hist = [FUN.res, ...FUN.hist].slice(0, FUN_HIST_MAX);
+  FUN.cur[FUN.mode] = FUN.res.at; funSave();
   FUN.photo = null;
   go.disabled = false; FUN.busy = false;
   renderFun();
@@ -4189,6 +4246,15 @@ $("#funChips").addEventListener("click", e => {
   renderFun();
 });
 $("#funGo").addEventListener("click", funDraw);
+$("#funHistList").addEventListener("click", e => {
+  const b = e.target.closest("[data-at]"); if (!b || FUN.busy) return;
+  const r = FUN.hist.find(x => String(x.at) === b.dataset.at); if (!r) return;
+  if (r.mode !== FUN.mode) { FUN.mode = r.mode; store.set("fun.mode", r.mode); }
+  FUN.cur[r.mode] = r.at; funSave();
+  FUN.res = r; FUN.photo = null;
+  renderFun();
+  $("#funResult").scrollIntoView({ behavior: "smooth", block: "center" });
+});
 $("#funResult").addEventListener("click", e => {
   const b = e.target.closest("[data-fact]"); if (!b) return;
   if (b.dataset.fact === "again") { FUN.res = null; renderFunResult(); funDraw(); }
