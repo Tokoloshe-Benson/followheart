@@ -511,8 +511,10 @@ button { cursor: pointer; }
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
   box-shadow: 0 10px 24px color-mix(in srgb, var(--l-ink) 18%, transparent);
 }
-.slip-back { background: var(--l-slip); }
-.slip-back svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 溫暖版籤紙（Codex 淡水彩）：奶油紙＋主題色梅花，每個主題一張事先染好的圖 */
+/* --lots-face／--lots-back 由 applyTheme() 依「配色＋邊框＋直橫」設定（cards/lots-<主題>-slip-<wash|flora|back>[-wide].webp） */
+.slip-face { border-radius: 12px; }
+.slip-back { background: #fbf1dc var(--lots-back) center / 100% 100% no-repeat; }
 .slip-back .seal, .lot-big .seal {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
   width: 52px; height: 52px; border-radius: 50%;
@@ -522,20 +524,29 @@ button { cursor: pointer; }
 }
 .slip-back .ribbon { position: absolute; left: 0; right: 0; top: 16px; height: 10px; background: color-mix(in srgb, var(--l-accent) 55%, transparent); }
 .slip-front {
-  transform: rotateY(180deg); background: var(--l-paper);
-  border: 1px solid color-mix(in srgb, var(--l-accent) 40%, transparent);
-  display: grid; place-items: center; padding: 22px 18px; box-sizing: border-box;
-}
-.slip-front::before {
-  content: ""; position: absolute; inset: 8px; border-radius: 9px;
-  border: 1px solid color-mix(in srgb, var(--l-accent) 30%, transparent); pointer-events: none;
+  transform: rotateY(180deg); background: #fffaf1 var(--lots-face) center / 100% 100% no-repeat;
+  display: grid; place-items: center; padding: 30px 24px 42px; box-sizing: border-box;
 }
 .slip-front p {
-  margin: 0; font-family: var(--f-lot); color: var(--l-ink);
+  position: relative; margin: 0; font-family: var(--f-lot); color: var(--l-ink);
   font-size: 1.25rem; line-height: 1.7; text-align: center; overflow-wrap: anywhere;
   max-height: 100%; overflow: hidden;
 }
-.slip-front .tap { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: .75rem; color: var(--l-soft); }
+/* 短籤邊框：主題色淡色框帶＋細線＋金色點線，右下角讓給梅花（框在那裡斷開） */
+/* 邊框圖裡的留白位置不同，文字的內距跟著邊框和直橫調整 */
+:root[data-lot-frame="wash"] .slip-front { padding: 22% 14% 24%; }
+:root[data-lot-frame="flora"] .slip-front { padding: 17% 19% 18%; }
+:root[data-lot-orient="wide"] .slip3d { width: min(280px, 82vw); }
+:root[data-lot-orient="wide"] .slip3d .inner { aspect-ratio: 4.2 / 3; }
+:root[data-lot-orient="wide"][data-lot-frame="wash"] .slip-front { padding: 18% 18% 20%; }
+:root[data-lot-orient="wide"][data-lot-frame="flora"] .slip-front { padding: 15% 16% 16%; }
+.slipopts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 2px 2px 8px; }
+.optseg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: var(--l-paper); border: 1px solid color-mix(in srgb, var(--l-ink) 14%, transparent); }
+.optseg .lbl { font-size: .78rem; color: var(--l-soft); padding: 0 6px 0 8px; }
+.optseg button { border: 0; background: none; color: var(--l-ink); font: inherit; font-size: .82rem; padding: 5px 11px; border-radius: 9px; }
+.optseg button[aria-pressed="true"] { background: var(--l-ink); color: var(--l-paper); }
+:root[data-lot-frame="flora"] .slip-front .tap { bottom: 14%; }
+.slip-front .tap { position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; font-size: .75rem; color: var(--l-soft); }
 
 .switch { display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -611,7 +622,7 @@ details.panel[open] > summary::after { content: "－"; }
 /* ---------- modal ---------- */
 .modal {
   position: fixed; inset: 0; z-index: 50;
-  display: grid; place-items: center;
+  display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); /* 長籤文不會把視窗撐出螢幕 */
   padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   background: rgba(8, 10, 24, .72);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
@@ -673,6 +684,7 @@ details.panel[open] > summary::after { content: "－"; }
 .r-actions .btn { min-height: 40px; padding: 6px 18px; gap: 8px; }
 .shot { display: grid; gap: 12px; text-align: center; }
 .shot-title { margin: 4px 0 0; font-family: var(--f-display); font-size: 1.15rem; letter-spacing: .15em; color: var(--parch); }
+.sheet.l .shot-title { color: var(--l-ink); }
 :root[lang="en"] .shot-title { font-family: var(--f-latin); font-size: 1.4rem; letter-spacing: .02em; }
 .shot-frame { max-height: 56vh; overflow-y: auto; border-radius: 12px; border: 1px solid rgba(201,169,97,.3); background: var(--night); min-height: 120px; display: grid; place-items: center; overscroll-behavior: contain; }
 .shot-img { display: block; width: 100%; height: auto; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; pointer-events: auto; }
@@ -752,12 +764,18 @@ details.panel[open] > summary::after { content: "－"; }
 .pile.empty { opacity: .35; }
 @keyframes privIn { from { opacity: 0; transform: translateY(-4px); } }
 .lot-big {
-  position: relative; width: 100%; min-height: 240px; box-sizing: border-box; margin-top: 34px; /* clear the close button */
-  display: grid; place-items: center; padding: 34px 26px; border-radius: 16px;
-  background: var(--l-paper); border: 1px solid color-mix(in srgb, var(--l-accent) 40%, transparent);
+  position: relative; width: min(100%, 330px); aspect-ratio: 5 / 7; box-sizing: border-box; margin: 34px auto 0; /* clear the close button */
+  display: grid; place-items: center; padding: 18% 15% 24%; border-radius: 16px;
+  background: #fffaf1 var(--lots-face) center / 100% 100% no-repeat; box-shadow: 0 8px 24px rgba(120, 80, 40, .14);
 }
-.lot-big::before { content: ""; position: absolute; inset: 8px; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--l-accent) 28%, transparent); }
-.lot-big p { margin: 0; font-family: var(--f-lot); font-size: 1.6rem; line-height: 1.7; text-align: center; overflow-wrap: anywhere; color: var(--l-ink); }
+.lot-big p { position: relative; margin: 0; font-family: var(--f-lot); font-size: 1.55rem; line-height: 1.7; text-align: center; overflow-wrap: anywhere; color: var(--l-ink); }
+:root[data-lot-frame="flora"] .lot-big { padding: 17% 19% 18%; }
+:root[data-lot-frame="wash"] .lot-big { padding: 22% 14% 24%; }
+:root[data-lot-orient="wide"] .lot-big { width: 100%; aspect-ratio: 7 / 5; }
+:root[data-lot-orient="wide"][data-lot-frame="wash"] .lot-big { padding: 16% 18% 18%; }
+:root[data-lot-orient="wide"][data-lot-frame="flora"] .lot-big { padding: 14% 16% 15%; }
+:root[data-lot-orient="wide"] .lot-big p { font-size: 1.35rem; }
+.lot-save { display: flex; justify-content: center; margin-top: 16px; }
 /* ---------- jar switch + 觀音靈籤 ---------- */
 #mineJar { display: grid; gap: 18px; }
 #gyJar[hidden], #mineJar[hidden], #gyResult[hidden], .gy-stick[hidden], #gyAct[hidden], #gyRestart[hidden] { display: none; }
@@ -1209,6 +1227,7 @@ details.panel[open] > summary::after { content: "－"; }
 
     <div id="mineJar">
     <div class="palette" id="palette" role="group" data-i18n-aria="palette.aria" aria-label="短籤配色"></div>
+    <div class="slipopts" id="slipOpts"></div>
 
     <div class="banner" id="exampleBanner" hidden>
       <span data-i18n="banner.example">目前籤筒裡是範例籤，可以先試抽看看。</span>
@@ -1864,6 +1883,9 @@ const I18N = {
     "slip.aria": "抽到的籤，點一下放大",
     "slip.tap": "點一下放大",
     "lot.nth": "這一輪抽到的第 {n} 支",
+    "lot.shotTitle": "短籤圖片",
+    "opt.frame": "邊框", "opt.wash": "水彩植物", "opt.flora": "小花雙框", "opt.orient": "方向", "opt.tall": "直式", "opt.wide": "橫式",
+    "lot.file": "隨心工作坊-短籤-{date}.png",
     "toast.jarEmpty": "籤筒是空的，先在下方新增短籤",
     "toast.roundDone": "這一輪都抽完了，按「重新開始」把籤放回去",
     "toast.lotReset": "所有的籤都放回籤筒了",
@@ -2380,6 +2402,9 @@ const I18N = {
     "slip.aria": "Your slip. Tap to enlarge",
     "slip.tap": "Tap to enlarge",
     "lot.nth": "Slip {n} this round",
+    "lot.shotTitle": "Slip image",
+    "opt.frame": "Frame", "opt.wash": "Watercolor", "opt.flora": "Flower border", "opt.orient": "Shape", "opt.tall": "Portrait", "opt.wide": "Landscape",
+    "lot.file": "follow-heart-slip-{date}.png",
     "toast.jarEmpty": "The jar is empty. Add some slips below first.",
     "toast.roundDone": "You've drawn them all. Tap \"Start over\" to put them back.",
     "toast.lotReset": "All slips are back in the jar.",
@@ -2843,11 +2868,11 @@ async function makeReadingImage(hideQ) {
 
 let shotUrl = "";
 let shotFileName = null;
-async function openShot(make = makeReadingImage, qSel = "#tq", kind = "t", fileName = null) {
+async function openShot(make = makeReadingImage, qSel = "#tq", kind = "t", fileName = null, title = null) {
   shotFileName = fileName;
   const bc = kind === "l" ? "l-btn" : "t-btn";
   const qEl = qSel && $(qSel); const hasQ = !!(qEl && qEl.value.trim());
-  openSheet(`<div class="shot"><h2 class="shot-title">${esc(t("shot.title"))}</h2>
+  openSheet(`<div class="shot"><h2 class="shot-title">${esc(title || t("shot.title"))}</h2>
     <div class="shot-frame"><p class="muted shot-wait">${esc(t("shot.making"))}</p></div>
     ${hasQ ? `<label class="shot-hide"><input type="checkbox" id="shotHideQ"> ${esc(t("shot.hideQ"))}</label>` : ""}
     <div class="btn-row shot-btns"></div>
@@ -3661,31 +3686,51 @@ function renderPalette() {
   const names = t("themes");
   $("#palette").innerHTML = THEMES.map(th => `<button type="button" class="swatch" data-key="${th.key}" aria-pressed="${th.key === L.theme}"><i style="background:${th.c}"></i>${esc(names[th.key])}</button>`).join("");
 }
+const lotFrame = () => L.frame === "flora" ? "flora" : "wash";
+const lotWide = () => L.orient === "wide";
+const lotFace = () => `cards/lots-${lotTheme()}-slip-${lotFrame()}${lotWide() ? "-wide" : ""}.webp`;
+function renderSlipOpts() {
+  const seg = (key, label, opts, cur) => `<div class="optseg" role="group" aria-label="${esc(label)}"><span class="lbl">${esc(label)}</span>${opts.map(([v, txt]) => `<button type="button" data-opt="${key}" data-v="${v}" aria-pressed="${v === cur}">${esc(txt)}</button>`).join("")}</div>`;
+  $("#slipOpts").innerHTML = seg("frame", t("opt.frame"), [["wash", t("opt.wash")], ["flora", t("opt.flora")]], lotFrame())
+    + seg("orient", t("opt.orient"), [["tall", t("opt.tall")], ["wide", t("opt.wide")]], lotWide() ? "wide" : "tall");
+}
+$("#slipOpts").addEventListener("click", e => {
+  const b = e.target.closest("[data-opt]"); if (!b) return;
+  if (b.dataset.opt === "frame") L.frame = b.dataset.v; else L.orient = b.dataset.v;
+  saveLots(); applyTheme(); renderSlipOpts();
+});
 function applyTheme() {
-  document.documentElement.setAttribute("data-lot", L.theme || "sakura");
+  const root = document.documentElement;
+  root.setAttribute("data-lot", L.theme || "sakura");
+  root.setAttribute("data-lot-frame", lotFrame());
+  root.setAttribute("data-lot-orient", lotWide() ? "wide" : "tall");
+  root.style.setProperty("--lots-face", `url("${lotFace()}")`);
+  root.style.setProperty("--lots-back", `url("cards/lots-${lotTheme()}-slip-back${lotWide() ? "-wide" : ""}.webp")`);
   document.querySelectorAll(".swatch").forEach(s => s.setAttribute("aria-pressed", String(s.dataset.key === L.theme)));
 }
 $("#palette").addEventListener("click", e => {
   const b = e.target.closest(".swatch"); if (!b) return;
-  L.theme = b.dataset.key; saveLots(); applyTheme();
+  L.theme = b.dataset.key; saveLots(); applyTheme(); renderLots(); // 籤筒的布巾和籤頭跟著換色
 });
 
 const pool = () => L.putBack ? L.lots : L.lots.filter(l => !L.drawn.includes(l.id));
 
+// 溫暖版籤筒（Codex 淡水彩：木頭筒＋碎花布巾＋金鈴鐺）。布巾和籤頭依主題色事先染好，
+// 每個主題一組 cards/lots-<主題>-*.webp（原圖和變色範圍在 cards/lots-art/）
+const LOT_THEMES = ["sakura", "mistrose", "milktea", "mint", "haze", "lavender"];
+const lotTheme = () => LOT_THEMES.includes(L.theme) ? L.theme : "sakura";
 function jarSVG(n) {
-  const k = Math.min(n, 9);
+  const k = Math.min(n, 9), th = lotTheme();
   const sticks = Array.from({ length: k }, (_, i) => {
-    const x = 62 + i * (76 / Math.max(k - 1, 1)) - 6, tilt = (i - (k - 1) / 2) * 3, y = 18 + (i % 3) * 9;
-    return `<g class="stick" transform="rotate(${tilt} ${x + 6} 160)"><rect x="${x}" y="${y}" width="12" height="130" rx="4" style="fill:var(--l-slip);stroke:var(--l-pat)" stroke-width="1"/><rect x="${x + 2.5}" y="${y + 8}" width="7" height="3" rx="1.5" style="fill:var(--l-accent)" opacity=".7"/></g>`;
+    const off = i - (k - 1) / 2, x = 100 + off * 7.5 - 6, tilt = off * 4, y = 20 + (i % 3) * 9;
+    // 以筒口（y≈96）為軸散開：筒口上方呈扇形，筒口下方往內收，籤不會從筒身側邊穿出來
+    return `<g class="stick" transform="rotate(${tilt} ${x + 6} 96)"><image href="cards/lots-${th}-stick.webp" x="${x}" y="${y}" width="12" height="130" preserveAspectRatio="none"/></g>`;
   }).join("");
   return `<svg viewBox="0 0 200 230" aria-hidden="true">
+    <image href="cards/lots-jar-back.webp" x="0" y="0" width="200" height="230"/>
     ${sticks}
-    <path d="M44 96h112l-8 116a12 12 0 0 1-12 11H64a12 12 0 0 1-12-11z" style="fill:var(--l-jar)"/>
-    <path d="M47 130h106l-2.4 36H49.4z" fill="url(#slipPat)" opacity=".9"/>
-    <path d="M47 130h106M49.4 166h101.2" style="stroke:var(--l-paper)" stroke-width="1.4" opacity=".8"/>
-    <ellipse cx="100" cy="96" rx="58" ry="10" style="fill:var(--l-jar);stroke:var(--l-paper)" stroke-width="2"/>
-    <circle cx="100" cy="148" r="17" style="fill:var(--l-paper);stroke:var(--l-accent)" stroke-width="1.6"/>
-    <text x="100" y="155" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC',serif" font-size="19" style="fill:var(--l-accent)">籤</text>
+    <image href="cards/lots-${th}-jar-front.webp" x="0" y="0" width="200" height="230"/>
+    <text x="100" y="202.5" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC',serif" font-size="14" fill="#9a5f36">籤</text>
   </svg>`;
 }
 
@@ -3723,14 +3768,54 @@ function slipEl(lot, n, animate) {
   b.type = "button"; b.className = "slip3d" + (animate ? " rise" : " open");
   b.setAttribute("aria-label", t("slip.aria"));
   b.innerHTML = `<div class="inner">
-    <div class="slip-face slip-back"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#slipPat)"/></svg><span class="ribbon"></span><span class="seal">籤</span></div>
+    <div class="slip-face slip-back"><span class="ribbon"></span><span class="seal">籤</span></div>
     <div class="slip-face slip-front"><p>${esc(lot.text)}</p><span class="tap">${esc(t("slip.tap"))}</span></div>
   </div>`;
   b.addEventListener("click", () => { if (b.classList.contains("open")) showLot(lot, n); });
   return b;
 }
 function showLot(lot, n) {
-  openSheet(`<div class="lot-big"><p>${esc(lot.text)}</p></div>${n ? `<p class="muted" style="margin:0">${esc(t("lot.nth", { n }))}</p>` : ""}`, "l");
+  openSheet(`<div class="lot-big"><p>${esc(lot.text)}</p></div>
+    <div class="lot-save"><button type="button" class="btn l-btn solid" id="lotSave">${esc(t("shot.btn"))}</button></div>`, "l");
+  $("#lotSave", modal).addEventListener("click", () => {
+    openShot(() => makeLotImage(lot.text), null, "l", date => t("lot.file", { date }), t("lot.shotTitle"));
+  });
+}
+// 短籤分享圖：1080×1350（IG 直式），主題色底＋溫暖版籤紙＋籤文＋隨心工作坊落款
+async function makeLotImage(text) {
+  const wide = lotWide(), frame = lotFrame();
+  const W = wide ? 1920 : 1080, H = wide ? 1080 : 1350, cs = getComputedStyle(document.documentElement);
+  const v = k => cs.getPropertyValue(k).trim();
+  const ink = v("--l-ink") || "#5b3c45", soft = v("--l-soft") || "#8a7462", bg = v("--l-bg") || "#fbefee";
+  const FL = `"LXGW WenKai TC", "Kaiti TC", "DFKai-SB", serif`, FB = `"Noto Serif TC", serif`, FA = `"Cormorant Garamond", "Noto Serif TC", serif`;
+  if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load(`64px ${FL}`, text), document.fonts.load(`600 34px ${FB}`, t("reading.brand")), document.fonts.load(`600 30px ${FA}`, IG_HANDLE)].map(p => p.catch(() => {})));
+  const [slip, logo] = await Promise.all([loadImg(lotFace()), loadImg("cards/follow-heart-logo-clear.webp").catch(() => null)]);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W / 2, H * .42, 60, W / 2, H * .42, W * .66);
+  glow.addColorStop(0, "rgba(255, 236, 205, .75)"); glow.addColorStop(1, "rgba(255, 236, 205, 0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+  const sw = wide ? 1092 : 660, sh = wide ? 780 : 924, sx = (W - sw) / 2, sy = wide ? 70 : 96;
+  ctx.save(); ctx.shadowColor = "rgba(120, 80, 40, .18)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+  ctx.fillStyle = "#fffaf1"; rrect(ctx, sx + 6, sy + 6, sw - 12, sh - 12, wide ? 48 : 36); ctx.fill(); ctx.restore();
+  ctx.drawImage(slip, sx, sy, sw, sh);
+  // 籤文：放在籤紙中間，太長就縮小字
+  const maxW = sw * (frame === "flora" ? 0.6 : wide ? 0.6 : 0.66); let size = wide ? 76 : 64, lines;
+  for (;;) { ctx.font = `${size}px ${FL}`; lines = wrapText(ctx, text, maxW); if (lines.length * size * 1.6 <= sh * (wide ? 0.5 : 0.56) || size <= 34) break; size -= 4; }
+  const lh = size * 1.6, cy = sy + sh * (wide ? 0.5 : 0.49);
+  ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  lines.forEach((ln, i) => ctx.fillText(ln, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
+  // 落款
+  const by = wide ? 960 : 1180, ls = 92;
+  ctx.font = `600 34px ${FB}`; const bw = ctx.measureText(t("reading.brand")).width;
+  ctx.font = `600 30px ${FA}`; const iw = ctx.measureText(IG_HANDLE).width;
+  const tw = Math.max(bw, iw), total = (logo ? ls + 22 : 0) + tw, x0 = (W - total) / 2;
+  if (logo) ctx.drawImage(logo, x0, by - ls / 2, ls, ls);
+  const tx = x0 + (logo ? ls + 22 : 0);
+  ctx.textAlign = "left"; ctx.fillStyle = ink; ctx.font = `600 34px ${FB}`; ctx.fillText(t("reading.brand"), tx, by - 20);
+  ctx.fillStyle = soft; ctx.font = `600 30px ${FA}`; ctx.fillText(IG_HANDLE, tx, by + 24);
+  return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("toBlob")), "image/png"));
 }
 function clearResult() {
   currentSlip = null;
@@ -4139,7 +4224,7 @@ langSel.innerHTML = LANGS.map(l => `<option value="${l.code}" lang="${l.code}">$
 function applyLanguage() {
   langSel.value = lang;
   applyStatic();
-  renderPalette(); applyTheme();
+  renderPalette(); renderSlipOpts(); applyTheme();
   renderTarot(false);
   localizeExamples();
   renderLots();
