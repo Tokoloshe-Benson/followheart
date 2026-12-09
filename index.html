@@ -762,6 +762,13 @@ details.panel[open] > summary::after { content: "－"; }
 .shot-btns { justify-content: center; }
 .shot-btns:empty { display: none; }
 .shot-tip { margin: 0; font-size: .8rem; }
+.book-cta { display: grid; justify-items: center; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); text-align: center; }
+.book-cta p { margin: 0; font-size: .95rem; line-height: 1.6; }
+.book-cta .btn { min-height: 42px; padding: 6px 20px; }
+.fun-offer { display: grid; justify-items: center; gap: 10px; margin-top: 14px; padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--fun-acc); text-align: center; }
+.fun-offer p { margin: 0; line-height: 1.6; }
+.svc-tpl { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(201,169,97,.55); background: rgba(201,169,97,.06); font-size: .92rem; line-height: 1.7; color: var(--parch); }
+.svc-jump { align-self: flex-start; margin-top: 8px; text-decoration: none; }
 .r-tip { margin: 10px 0 0; text-align: center; font-size: .8rem; color: var(--moon-dim); }
 .aspects { margin: 0; display: grid; gap: 7px; text-align: left; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(201,169,97,.2); }
 .aspects div { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 8px; align-items: baseline; }
@@ -1272,8 +1279,8 @@ details.panel[open] > summary::after { content: "－"; }
     </header>
 
     <div class="jarseg" id="jarSeg" role="group" data-i18n-aria="jarSeg.aria" aria-label="選擇籤筒">
-      <button type="button" data-jar="mine" data-i18n="jarSeg.mine">我的短籤</button>
       <button type="button" data-jar="gy" data-i18n="jarSeg.gy">觀音靈籤</button>
+      <button type="button" data-jar="mine" data-i18n="jarSeg.mine">我的短籤</button>
     </div>
 
     <!-- ===== 觀音靈籤 ===== -->
@@ -1416,6 +1423,7 @@ details.panel[open] > summary::after { content: "－"; }
     <header class="view-head">
       <span class="eyebrow" data-i18n="svc.eyebrow">Services</span>
       <h1 id="svcTitle" data-i18n="svc.title">課程服務</h1>
+      <button type="button" class="btn t-btn solid svc-jump" data-gobook data-i18n="svc.jump">怎麼預約</button>
     </header>
 
     <div class="svc-list">
@@ -1425,6 +1433,7 @@ details.panel[open] > summary::after { content: "－"; }
           <div><dt data-i18n="svc.min30">30 分鐘</dt><dd>NT$600</dd></div>
           <div><dt data-i18n="svc.min60">60 分鐘</dt><dd>NT$1,200</dd></div>
         </dl>
+        <p data-i18n="svc.readingDesc">現場面對面，或用 LINE、IG 視訊／語音線上進行。時間內想問幾題都可以；第一次來的朋友，30 分鐘大約可以問 2～3 題。</p>
       </article>
       <article class="svc">
         <div class="svc-head"><h2 data-i18n="svc.lesson">塔羅初階實戰教學</h2><span class="svc-tag" data-i18n="svc.lessonTag">面對面教學</span></div>
@@ -1439,17 +1448,24 @@ details.panel[open] > summary::after { content: "－"; }
     </div>
 
     <div class="svc-info">
-      <section aria-labelledby="locTitle">
-        <h2 id="locTitle" data-i18n="svc.locTitle">地點</h2>
-        <p data-i18n="svc.loc">現場占卜和教學以雙北為主。其他縣市需自行提供場地，並另外支付車馬費。</p>
-      </section>
       <section aria-labelledby="bookTitle">
         <h2 id="bookTitle" data-i18n="svc.bookTitle">預約方式</h2>
-        <p data-i18n="svc.book">請透過 Instagram 私訊 @followheart520 預約。</p>
+        <p data-i18n="svc.book">請透過 Instagram 私訊 @followheart520 預約，通常 24 小時內回覆。</p>
+        <p data-i18n="svc.tplLabel">私訊可以這樣寫：</p>
+        <p class="svc-tpl" data-i18n="svc.tpl">你好，我想預約塔羅占卜（30 分鐘・線上），方便的時段是：</p>
+        <button type="button" class="btn t-btn" data-copy-tpl data-i18n="svc.tplCopy">複製這段訊息</button>
         <a class="btn t-btn solid" href="https://www.instagram.com/followheart520/" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.4" cy="5.7" r="1" fill="currentColor"/></svg>
           <span data-i18n="ig.open">開啟 Instagram</span>
         </a>
+      </section>
+      <section aria-labelledby="payTitle">
+        <h2 id="payTitle" data-i18n="svc.payTitle">付款方式</h2>
+        <p data-i18n="svc.pay">銀行轉帳，或現場付現。</p>
+      </section>
+      <section aria-labelledby="locTitle">
+        <h2 id="locTitle" data-i18n="svc.locTitle">地點</h2>
+        <p data-i18n="svc.loc">現場占卜和教學以雙北為主。其他縣市需自行提供場地，並另外支付車馬費。</p>
       </section>
     </div>
 
@@ -1602,7 +1618,17 @@ const I18N = {
     "svc.locTitle": "地點",
     "svc.loc": "現場占卜和教學以雙北為主。其他縣市需自行提供場地，並另外支付車馬費。",
     "svc.bookTitle": "預約方式",
-    "svc.book": "請透過 Instagram 私訊 @followheart520 預約。",
+    "svc.book": "請透過 Instagram 私訊 @followheart520 預約，通常 24 小時內回覆。",
+    "svc.jump": "怎麼預約",
+    "svc.readingDesc": "現場面對面，或用 LINE、IG 視訊／語音線上進行。時間內想問幾題都可以；第一次來的朋友，30 分鐘大約可以問 2～3 題。",
+    "svc.tplLabel": "私訊可以這樣寫：",
+    "svc.tpl": "你好，我想預約塔羅占卜（30 分鐘・線上），方便的時段是：",
+    "svc.tplCopy": "複製這段訊息",
+    "svc.payTitle": "付款方式",
+    "svc.pay": "銀行轉帳，或現場付現。",
+    "book.ask": "想更深入聊聊這個結果嗎？",
+    "book.askFun": "心裡有真正想問的事嗎？",
+    "book.btn": "預約一對一塔羅占卜",
 
     "tarot.eyebrow": "Tarot · 78 cards",
     "tarot.title": "塔羅占卜",
@@ -2135,7 +2161,17 @@ const I18N = {
     "svc.locTitle": "Location",
     "svc.loc": "In-person readings and lessons are mainly in Taipei and New Taipei. For other areas, please provide a venue and cover travel costs.",
     "svc.bookTitle": "How to book",
-    "svc.book": "Send a direct message to @followheart520 on Instagram to book.",
+    "svc.book": "Send a direct message to @followheart520 on Instagram to book. I usually reply within 24 hours.",
+    "svc.jump": "How to book",
+    "svc.readingDesc": "In person, or online by LINE or Instagram video or voice call. Ask as many questions as fit in the time; first-timers usually cover 2–3 questions in 30 minutes.",
+    "svc.tplLabel": "You can send something like this:",
+    "svc.tpl": "Hi, I'd like to book a tarot reading (30 minutes, online). Times that work for me:",
+    "svc.tplCopy": "Copy this message",
+    "svc.payTitle": "Payment",
+    "svc.pay": "Bank transfer, or cash in person.",
+    "book.ask": "Want to talk this result through?",
+    "book.askFun": "Is there something you really want to ask?",
+    "book.btn": "Book a one-on-one tarot reading",
 
     "tarot.eyebrow": "Rider–Waite · 78 cards",
     "tarot.title": "Tarot Reading",
@@ -2851,7 +2887,8 @@ function renderReading() {
       <p class="r-foot"><span>${esc(t("reading.brand"))}</span><span>${esc(date)}</span></p>
     </div>
     <div class="btn-row r-actions"><button type="button" class="btn t-btn" data-shot>${ICON_IMG}<span>${esc(t("shot.btn"))}</span></button></div>
-    <p class="r-tip">${esc(t(K().priv ? "priv.tip" : "reading.tip"))}</p>`;
+    <p class="r-tip">${esc(t(K().priv ? "priv.tip" : "reading.tip"))}</p>
+    ${K().priv ? "" : bookCta("t-btn", "book.ask")}`;
   readingEl.style.animation = wasHidden ? "" : "none";
 }
 readingEl.addEventListener("click", e => { if (e.target.closest("[data-shot]")) openShot(); });
@@ -4093,7 +4130,7 @@ const cnNum = n => {
   const tens = Math.floor(n / 10), ones = n % 10;
   return (tens === 1 ? "" : d[tens]) + "十" + (ones ? d[ones] : "");
 };
-const GYS = { jar: store.get("lots.jar", "mine"), phase: "ask", n: null, busy: false };
+const GYS = { jar: store.get("lots.jar", "gy"), phase: "ask", n: null, busy: false };
 
 function gyJarSVG() {
   // 台灣圓木籤筒（Codex 淡水彩手繪，cards/gy-*.webp）：後層 → 竹籤 → 前層，竹籤才能夾在中間單獨動
@@ -4162,6 +4199,7 @@ function gyRenderResult() {
       <dl class="gy-asp">${asp.map((a, i) => `<div><dt>${esc(a)}</dt><dd>${esc(r[o + 1 + i])}</dd></div>`).join("")}</dl>`}
       ${q ? `<p class="gy-qecho">${esc(t("gy.qEcho", { q }))}</p>` : ""}
       <div class="btn-row" style="justify-content:center"><button type="button" class="btn l-btn" data-gyshot>${ICON_IMG}<span>${esc(t("shot.btn"))}</span></button></div>
+      ${bookCta("l-btn solid", "book.ask")}
     </div>
   </article>`;
   box.hidden = false;
@@ -4429,7 +4467,7 @@ const FUN_LINES = {
 
 function funShopRaw(id) { return FUN_SHOPS.find(s => s.id === id); }
 // 耶誕老人是隱藏彩蛋：第一次抽完飲料之神後才會問，答應了才出現切換鈕（記在這台裝置上）
-const FUN = { santa: !!store.get("fun.santa", false), mode: "god", sel: new Set(), res: null, asked: false, busy: false, photo: null };
+const FUN = { santa: !!store.get("fun.santa", false), mode: "god", sel: new Set(), res: null, asked: false, offer: false, busy: false, photo: null };
 FUN.mode = FUN.santa && store.get("fun.mode", "god") === "santa" ? "santa" : "god";
 FUN.sel = new Set((store.get("fun.sel", []) || []).filter(id => FUN_SHOPS.some(s => s.id === id)));
 // 抽到的飲料記在這台裝置上：最近 5 杯（飲料之神、耶誕老人混在一起），買完飲料再回來點那一杯就能拍照做圖
@@ -4501,6 +4539,9 @@ function renderFunResult() {
     </div>
     <p class="muted fun-r-privacy">${esc(t("fun.keep"))}<br>${esc(t("fun.privacy"))}</p>
     <button type="button" class="fun-again" data-fact="again">${esc(t("fun.again"))}</button>
+    ${FUN.offer && FUN.mode === "god" && !FUN.santa ? `<div class="fun-offer"><p>${esc(t("fun.santaAsk"))}</p>
+      <div class="fun-r-btns" style="margin-top:0"><button type="button" class="btn fun-btn" data-fact="santaNo">${esc(t("fun.santaNo"))}</button><button type="button" class="btn fun-btn solid" data-fact="santaYes">${esc(t("fun.santaYes"))}</button></div></div>` : ""}
+    ${bookCta("fun-btn", "book.askFun")}
   </div>`;
 }
 function setFunMode(mode) {
@@ -4524,22 +4565,11 @@ async function funDraw() {
   FUN.hist = [FUN.res, ...FUN.hist].slice(0, FUN_HIST_MAX);
   FUN.cur[FUN.mode] = FUN.res.at; funSave();
   FUN.photo = null;
+  // 彩蛋：飲料之神抽完一次後，在結果下方（不跳視窗、不蓋住結果）問要不要耶誕老人的雙重好運；這次開網頁只問一次
+  if (FUN.mode === "god" && !FUN.santa && !FUN.asked) { FUN.asked = true; FUN.offer = true; }
   go.disabled = false; FUN.busy = false;
   renderFun();
   $("#funResult").scrollIntoView({ behavior: "smooth", block: "center" });
-  // 彩蛋：飲料之神抽完一次後，問要不要耶誕老人的雙重好運（這次開網頁只問一次）
-  if (FUN.mode === "god" && !FUN.santa && !FUN.asked) {
-    FUN.asked = true;
-    setTimeout(async () => {
-      if (!modal.hidden || document.documentElement.getAttribute("data-tab") !== "fun") return;
-      const a = await ask(t("fun.santaAsk"), [{ label: t("fun.santaNo"), value: "no" }, { label: t("fun.santaYes"), value: "yes", solid: true }], "l");
-      if (a !== "yes") return;
-      FUN.santa = true; store.set("fun.santa", true);
-      setFunMode("santa");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      toast(t("fun.santaToast"));
-    }, 1800);
-  }
 }
 async function funMakeShot() {
   openShot(() => makeFunImage(), null, FUN.res.mode === "santa" ? "t" : "l", d => t("fun.file", { date: d }));
@@ -4569,6 +4599,13 @@ $("#funResult").addEventListener("click", e => {
   const b = e.target.closest("[data-fact]"); if (!b) return;
   if (b.dataset.fact === "again") { FUN.res = null; renderFunResult(); funDraw(); }
   else if (b.dataset.fact === "nophoto") { FUN.photo = null; funMakeShot(); }
+  else if (b.dataset.fact === "santaNo") { FUN.offer = false; renderFunResult(); }
+  else if (b.dataset.fact === "santaYes") {
+    FUN.offer = false; FUN.santa = true; store.set("fun.santa", true);
+    setFunMode("santa");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    toast(t("fun.santaToast"));
+  }
 });
 $("#funResult").addEventListener("change", async e => {
   if (e.target.id !== "funFile") return;
@@ -4692,6 +4729,20 @@ $(".home-more").addEventListener("click", e => { e.preventDefault(); $("#homeMor
 
 /* ================= tabs ================= */
 const TABS = ["home", "tarot", "lots", "fun", "services"];
+/* 占卜結果下方的「預約」邀請：點了就到課程服務的預約方式 */
+function bookCta(cls, key) {
+  return `<div class="book-cta"><p>${esc(t(key))}</p><button type="button" class="btn ${cls}" data-gobook>${esc(t("book.btn"))}</button></div>`;
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-gobook]")) return;
+  setTab("services");
+  requestAnimationFrame(() => $("#bookTitle").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+});
+document.addEventListener("click", async e => {
+  if (!e.target.closest("[data-copy-tpl]")) return;
+  try { await navigator.clipboard.writeText(t("svc.tpl")); } catch (err) { /* clipboard refused; the text is still on screen */ }
+  toast(t("toast.copied"));
+});
 function setTab(tab) {
   document.documentElement.setAttribute("data-tab", tab);
   document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
