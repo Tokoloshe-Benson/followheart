@@ -96,7 +96,7 @@ body {
   font-family: var(--f-body);
   font-size: 15px;
   line-height: 1.6;
-  transition: background-color .35s ease;
+  transition: background-color .1s ease;
   -webkit-tap-highlight-color: transparent;
 }
 :root[data-tab="tarot"] body {
@@ -223,7 +223,7 @@ button { cursor: pointer; }
 :root[data-tab="home"] .topbar { max-width: 720px; margin-inline: auto; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--bar-line); }
 :root[data-tab="home"] .home-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .home-brand img { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 2px 6px rgba(60, 30, 15, .18); }
-.home-brand h1 { margin: 0; font-family: "Iansui", "Noto Sans TC", "PingFang TC", sans-serif; font-weight: 400; font-size: 1.3rem; letter-spacing: .08em; color: #3f2419; white-space: nowrap; }
+.home-brand h1 { margin: 0; font-family: "Iansui", "Noto Sans TC", "PingFang TC", sans-serif; font-weight: 400; font-size: 1.5rem; letter-spacing: .08em; color: #3f2419; white-space: nowrap; }
 :root[lang="en"] .home-brand h1 { font-size: 1.05rem; letter-spacing: .02em; }
 #view-home { width: 100%; max-width: 720px; margin-inline: auto; gap: 16px; }
 .home-tagline { margin: 0; font-family: var(--f-home); font-weight: 400; font-size: clamp(1.4rem, 6.4vw, 1.9rem); line-height: 1.45; letter-spacing: .04em; color: #3f2419; }
@@ -244,9 +244,17 @@ button { cursor: pointer; }
 .daily-cap {
   position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); box-sizing: border-box;
   padding: 3px 10px; border-radius: 999px; font-family: var(--f-home); font-size: .78rem; line-height: 1.5;
-  color: #fff8ee; background: rgba(63, 36, 25, .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  color: #fff3dc; background: rgba(48, 26, 17, .82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  animation: capGlow 1.8s ease .9s 1 both;
 }
+/* 進首頁時輕輕亮一次，提醒這裡有今日的牌 */
+@keyframes capGlow {
+  0% { box-shadow: 0 0 0 0 rgba(242, 196, 107, 0); }
+  35% { box-shadow: 0 0 0 3px rgba(242, 196, 107, .55), 0 0 14px 2px rgba(242, 196, 107, .45); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 196, 107, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .daily-cap { animation: none; } }
 .home-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (min-width: 720px) { .home-tiles { grid-template-columns: repeat(4, 1fr); } }
 .tile {
@@ -264,7 +272,7 @@ button { cursor: pointer; }
 .tile-fun { background: #f3e6ad; }
 .tile-services { background: #dbe8d0; }
 .home-about { padding-top: 16px; border-top: 1px solid rgba(92, 56, 40, .16); display: grid; gap: 6px; }
-.home-about h2 { margin: 0 0 4px; font-family: var(--f-home); font-size: 1.5rem; font-weight: 400; letter-spacing: .08em; color: #3f2419; }
+.home-about h2 { margin: 0 0 4px; font-family: var(--f-home); font-size: 1.3rem; font-weight: 400; letter-spacing: .08em; color: #3f2419; }
 .about-tags { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-family: var(--f-home); font-size: .92rem; color: #4a2c22; }
 .about-tags span + span::before { content: "|"; margin-right: 10px; color: #b89a86; }
 .about-tags span:last-child { flex-basis: 100%; }
@@ -299,6 +307,12 @@ button { cursor: pointer; }
 }
 .qr { flex: none; width: 140px; padding: 6px; border-radius: 12px; background: #f6efe0; box-shadow: 0 0 0 1px rgba(201,169,97,.6), 0 8px 18px rgba(0,0,0,.35); }
 .qr svg { display: block; width: 100%; height: auto; }
+/* 手機上自己掃不到自己螢幕的 QR code：手機只留按鈕 */
+.ig-help-phone { display: none; }
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .ig-card .qr, .ig-help-desk { display: none; }
+  .ig-help-phone { display: block; }
+}
 .ig-text { flex: 1 1 180px; min-width: 0; display: grid; gap: 8px; }
 .ig-text h3 { margin: 0; font-family: var(--f-display); font-size: 1.1rem; color: var(--parch); letter-spacing: .08em; }
 :root[lang="en"] .ig-text h3 { font-family: var(--f-latin); font-size: 1.35rem; letter-spacing: .01em; }
@@ -318,6 +332,11 @@ button { cursor: pointer; }
 .install .btn { grid-column: 1 / -1; justify-self: center; }
 .install-h { margin: 0 0 10px; text-align: center; font-size: 1.05rem; color: var(--parch); letter-spacing: .08em; }
 .install-steps { margin: 0 0 16px; padding-left: 1.4em; display: grid; gap: 6px; line-height: 1.7; }
+.credits { margin-top: 18px; font-size: .7rem; opacity: .6; }
+.credits summary { display: inline-block; padding: 6px 12px; cursor: pointer; list-style: none; }
+.credits summary::-webkit-details-marker { display: none; }
+.credits[open] summary { opacity: .8; }
+.credits p { margin: 2px 0 0; }
 .closing { margin: 6px 0 0; text-align: center; font-family: var(--f-lot); font-size: 1.3rem; letter-spacing: .3em; color: var(--gold); }
 /* ---------- visitor counter (GoatCounter) ---------- */
 .visits { margin: 10px auto 0; display: grid; justify-items: center; gap: 10px; text-align: center; }
@@ -460,11 +479,12 @@ button { cursor: pointer; }
 /* spread of face-down cards */
 .spread {
   display: flex; flex-wrap: wrap; justify-content: center;
-  padding: 8px 40px 90px 8px; /* room for overlap */
-  --bw: 60px;
+  /* --strip：每張露出的寬度；--row：每排露出的高度（手機 78 張約 10 排，一個畫面看得完） */
+  --bw: 56px; --strip: 32px; --row: 40px;
+  padding: 8px calc(var(--bw) - var(--strip) + 8px) calc(var(--bw) / var(--card-ar) - var(--row) + 10px) 8px; /* room for overlap */
 }
 .spread .back {
-  width: var(--bw); margin: 0 calc(var(--bw) * -0.56) calc(var(--bw) * .634 - var(--bw) / var(--card-ar)) 0;
+  width: var(--bw); margin: 0 calc(var(--strip) - var(--bw)) calc(var(--row) - var(--bw) / var(--card-ar)) 0;
   padding: 0; border: 0; background: none; border-radius: 6px;
   transition: transform .2s ease;
 }
@@ -776,6 +796,9 @@ details.panel[open] > summary::after { content: "－"; }
 :root[lang="en"] .aspects div { grid-template-columns: 3.6em minmax(0, 1fr); }
 .aspects dt { font-size: .8rem; font-weight: 600; letter-spacing: .12em; color: var(--gold); }
 .aspects dd { margin: 0; font-size: .9rem; line-height: 1.6; color: var(--parch); }
+.r-asp { margin-top: 8px; padding: 8px 10px; gap: 5px; }
+.r-asp dt { font-size: .74rem; }
+.r-asp dd { font-size: .84rem; line-height: 1.55; }
 .deckseg { grid-template-columns: repeat(2, 1fr); }
 .deckseg button { font-size: .95rem; }
 #tarotEyebrow { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -956,7 +979,8 @@ details.panel[open] > summary::after { content: "－"; }
   border: 1px solid var(--l-pat); box-shadow: 0 6px 14px rgba(74,54,40,.18); animation: rise .5s ease both;
 }
 :root[lang="en"] .gy-stick { writing-mode: horizontal-tb; letter-spacing: .04em; padding: 8px 14px; }
-.gy-msg { margin: 0; min-height: 1.6em; text-align: center; font-size: 1rem; line-height: 1.6; max-width: 440px; }
+.table-empty, #fixedHint { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.gy-msg { margin: 0; min-height: 1.6em; text-align: center; font-size: 1rem; line-height: 1.6; max-width: 440px; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .gy-msg b { color: var(--l-accent); font-family: var(--f-lot); font-size: 1.15rem; letter-spacing: .08em; margin-right: 6px; }
 :root[lang="en"] .gy-msg b { letter-spacing: 0; }
 @font-face { font-family: "GY Kai"; src: url("cards/gy-kai.woff2") format("woff2"); font-display: swap; }
@@ -997,7 +1021,7 @@ details.panel[open] > summary::after { content: "－"; }
 }
 @media (max-width: 420px) { .gy-asp { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .gy-card, .gy-stick, #gyJarBtn.shake2, #gyJarBtn.shake2 .st, #gyJarBtn.shake2 .pick, #gyJarBtn.shake2 .fall { animation: none; } }
-.ask-text { margin: 0; text-align: center; line-height: 1.7; }
+.ask-text { margin: 0; padding-inline: 30px; text-align: center; line-height: 1.7; }
 .sheet textarea { width: 100%; box-sizing: border-box; min-height: 160px; border-radius: 10px; padding: 10px; font-size: .8rem; border: 1px solid color-mix(in srgb, var(--l-ink) 20%, transparent); background: #fff; color: #333; }
 
 .toast {
@@ -1012,7 +1036,7 @@ details.panel[open] > summary::after { content: "－"; }
   .wrap { padding-top: 24px; }
   .view-head h1 { font-size: 2rem; }
   :root[lang="en"] .view-head h1 { font-size: 2.5rem; }
-  .spread { --bw: 72px; }
+  .spread { --bw: 72px; --strip: 34px; --row: 46px; }
   .free { grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
   .deckbar { flex-direction: column; align-items: flex-start; top: calc(env(safe-area-inset-top, 0px) + 16px); }
   .deck { width: 96px; }
@@ -1055,6 +1079,8 @@ details.panel[open] > summary::after { content: "－"; }
 .fun-mode button[aria-pressed="true"] { background: var(--fun-chip-on); color: var(--fun-chip-on-fg); opacity: 1; }
 .fun-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .fun-art { width: 180px; height: 180px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(120, 70, 20, .25)); }
+/* 手機：圖小一點，讓「祈求」按鈕不被下方分頁列擋住 */
+@media (max-width: 480px) { .fun-art { width: 132px; height: 132px; } }
 .fun-hero.shaking .fun-art { animation: fun-shake .32s ease-in-out infinite; }
 @keyframes fun-shake { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-9deg) translateY(-4px); } 75% { transform: rotate(9deg) translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .fun-hero.shaking .fun-art { animation: none; opacity: .6; } }
@@ -1068,7 +1094,7 @@ details.panel[open] > summary::after { content: "－"; }
 .fun-chip[aria-pressed="true"] { background: var(--fun-chip-on); border-color: var(--fun-chip-on); color: var(--fun-chip-on-fg); }
 .fun-go {
   align-self: center; min-height: 52px; padding: 10px 34px; border: 0; border-radius: 999px;
-  background: linear-gradient(180deg, #d59a4b, #a8692a); color: #fffaf3; font-size: 1.05rem; font-weight: 700; letter-spacing: .14em;
+  background: linear-gradient(180deg, #b0702b, #7f4a1a); color: #fffaf3; text-shadow: 0 1px 2px rgba(60, 30, 8, .45); font-size: 1.05rem; font-weight: 700; letter-spacing: .14em;
   box-shadow: 0 8px 20px rgba(140, 80, 30, .3); transition: transform .15s;
 }
 :root[data-fun="santa"] .fun-go { background: linear-gradient(180deg, #2b8a5a, #1a5c3b); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); border: 2px solid #f2c46b; }
@@ -1186,7 +1212,8 @@ details.panel[open] > summary::after { content: "－"; }
       <div class="ig-text">
         <h3 id="igTitle" data-i18n="ig.title">追蹤隨心工作坊</h3>
         <span class="ig-handle">@followheart520</span>
-        <p data-i18n="ig.help">用手機掃描 QR Code，或點下方按鈕開啟 Instagram。</p>
+        <p class="ig-help-desk" data-i18n="ig.help">用手機掃描 QR Code，或點下方按鈕開啟 Instagram。</p>
+        <p class="ig-help-phone" data-i18n="ig.helpPhone">點下方按鈕就能開啟 Instagram。</p>
         <div class="btn-row">
           <a class="btn t-btn solid" href="https://www.instagram.com/followheart520/" target="_blank" rel="noopener">
             <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.4" cy="5.7" r="1" fill="currentColor"/></svg>
@@ -1199,6 +1226,10 @@ details.panel[open] > summary::after { content: "－"; }
 
     <p class="footnote" data-i18n-html="home.note">占卜與短籤的結果僅供參考<br>重要的決定請依自己的判斷</p>
     <p class="closing" data-i18n="home.closing">心在，一切安在</p>
+    <details class="footnote credits">
+      <summary data-i18n="credits.sum">字型與授權</summary>
+      <p data-i18n-html="credits.body"></p>
+    </details>
 
     <section class="install" id="install" hidden aria-labelledby="installTitle">
       <img src="icon-192.png" alt="" width="56" height="56">
@@ -1258,13 +1289,13 @@ details.panel[open] > summary::after { content: "－"; }
         </div>
       </div>
       <div class="table" id="table">
-        <div class="table-empty" id="tableEmpty" data-i18n-html="table.empty">想著你的問題，點牌堆抽牌。<br>想抽幾張就抽幾張。</div>
+        <div class="table-empty" id="tableEmpty" data-i18n-html="table.empty">自由牌陣：沒有固定位置和張數。<br>點牌堆抽牌，想抽幾張就抽幾張。</div>
       </div>
     </div>
 
     <section class="reading" id="reading" hidden aria-live="polite"></section>
 
-    <div class="btn-row" style="justify-content:center">
+    <div class="btn-row" id="tarotResetRow" style="justify-content:center" hidden>
       <button type="button" class="btn t-btn solid" id="tarotReset">
         <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.5A6.5 6.5 0 1 0 16.5 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 2.5v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span data-i18n="tarot.reset">重新問問題</span>
@@ -1288,9 +1319,9 @@ details.panel[open] > summary::after { content: "－"; }
     <div id="gyJar" hidden>
       <div class="gy-stage">
         <ol class="gy-steps" id="gySteps">
-          <li data-i18n="gy.s1">想好問題，擲筊請示</li>
-          <li data-i18n="gy.s2">搖籤筒抽一支籤</li>
-          <li data-i18n="gy.s3">擲出聖筊，打開籤詩</li>
+          <li data-i18n-html="gy.s1">想好問題<br>擲筊請示</li>
+          <li data-i18n-html="gy.s2">搖籤筒<br>抽一支籤</li>
+          <li data-i18n-html="gy.s3">擲出聖筊<br>打開籤詩</li>
         </ol>
         <div class="gy-q">
           <label for="gyQ" data-i18n="gy.qLabel">心裡想問的事（可以不填）</label>
@@ -1310,7 +1341,7 @@ details.panel[open] > summary::after { content: "－"; }
         </div>
       </div>
       <div id="gyResult" hidden></div>
-      <p class="gy-note" data-i18n="gy.note">籤詩為台灣流傳的觀音一百籤；白話解說由本站撰寫，僅供參考與自我覺察。籤紙字型：全字庫正楷體（國家發展委員會，政府資料開放授權條款第1版）。</p>
+      <p class="gy-note" data-i18n="gy.note">籤詩為台灣流傳的觀音一百籤；白話解說由本站撰寫，僅供參考與自我覺察。</p>
     </div>
 
     <div id="mineJar">
@@ -1373,11 +1404,6 @@ details.panel[open] > summary::after { content: "－"; }
             <button type="button" class="btn l-btn" id="copyLots" data-i18n="btn.copy">複製全部文字</button>
           </div>
           <input type="file" id="lotFile" accept=".json,.txt,application/json,text/plain" hidden>
-        </section>
-        <!-- 預留：共用籤筒（之後接上共用資料來源，見 script 裡的 LotStore） -->
-        <section class="panel soon" id="sharedSlot" aria-labelledby="sharedTitle">
-          <h3 id="sharedTitle"><span data-i18n="shared.title">共用籤筒</span><span class="tag" data-i18n="shared.tag">即將推出</span></h3>
-          <p class="muted" style="margin:0" data-i18n="shared.help">之後可以和朋友一起放籤、一起抽同一個籤筒。</p>
         </section>
       </div>
     </div>
@@ -1444,7 +1470,7 @@ details.panel[open] > summary::after { content: "－"; }
       <article class="svc">
         <div class="svc-head"><h2 data-i18n="svc.ear">易爾術・耳氣脈按摩</h2></div>
         <dl class="price"><div><dt data-i18n="svc.per">每次</dt><dd>NT$100</dd></div></dl>
-        <p data-i18n="svc.earDesc">透過耳朵的氣脈按摩，幫助身體放鬆。</p>
+        <p data-i18n="svc.earDesc">用貼耳石（王不留行種子）刺激耳朵的氣脈，讓身體放鬆。</p>
       </article>
     </div>
 
@@ -1517,7 +1543,7 @@ const I18N = {
     "lang.label": "語言",
     "tabs.aria": "分頁",
     "tab.home": "工作坊",
-    "tab.tarot": "占卜",
+    "tab.tarot": "塔羅",
     "tab.lots": "短籤",
     "tab.services": "課程服務",
     "tab.fun": "有趣占卜",
@@ -1568,7 +1594,7 @@ const I18N = {
     "home.title": "隨心工作坊",
     "home.tagline": "帶著真正的問題而來<br><em>走回自己的內心</em>",
     "home.tilesAria": "主要功能",
-    "home.tile.tarot": "塔羅・雷諾曼",
+    "home.tile.tarot": "偉特塔羅・雷諾曼",
     "home.tile.lots": "自寫短籤・觀音靈籤",
     "home.tile.fun": "抽個小驚喜",
     "home.tile.services": "預約占卜與塔羅教學",
@@ -1586,12 +1612,15 @@ const I18N = {
     "home.ctaBtn": "看課程服務",
     "ig.title": "追蹤隨心工作坊",
     "ig.help": "用手機掃描 QR Code，或點下方按鈕開啟 Instagram。",
+    "ig.helpPhone": "點下方按鈕就能開啟 Instagram。",
     "ig.open": "開啟 Instagram",
     "ig.copy": "複製帳號",
     "ig.qrAlt": "隨心工作坊 Instagram 的 QR Code",
     "toast.handleCopied": "已複製 IG 帳號 @followheart520",
     "home.note": "占卜與短籤的結果僅供參考<br>重要的決定請依自己的判斷",
     "home.closing": "心在，一切安在",
+    "credits.sum": "字型與授權",
+    "credits.body": "介面字型：芫荽、霞鶩文楷、思源宋體、思源黑體、Cormorant Garamond（SIL Open Font License）。<br>籤紙字型：全字庫正楷體（國家發展委員會，政府資料開放授權條款第1版）。",
     "install.title": "把隨心工作坊放到手機桌面",
     "install.text": "像 App 一樣，一點就打開",
     "install.btn": "安裝到手機",
@@ -1615,7 +1644,7 @@ const I18N = {
     "svc.lessonDesc": "不用背牌義、牌陣和正逆位。挑一副你喜歡的塔羅牌，就能為自己和身邊的人占卜。",
     "svc.ear": "易爾術・耳氣脈按摩",
     "svc.per": "每次",
-    "svc.earDesc": "透過耳朵的氣脈按摩，幫助身體放鬆。",
+    "svc.earDesc": "用貼耳石（王不留行種子）刺激耳朵的氣脈，讓身體放鬆。",
     "svc.locTitle": "地點",
     "svc.loc": "現場占卜和教學以雙北為主。其他縣市需自行提供場地，並另外支付車馬費。",
     "svc.bookTitle": "預約方式",
@@ -1646,9 +1675,9 @@ const I18N = {
     "lspread.single": ["指引"],
     "lspread.three": ["開端", "發展", "結果"],
     "lspread.nine": ["1", "2", "3", "4", "核心", "6", "7", "8", "9"],
-    "hint.start1": "想著你的問題，從下面的牌裡選一張。（不分正逆位）",
-    "hint.startN": "想著你的問題，從下面的牌裡選 {n} 張。（不分正逆位）",
-    "hint.nineLayout": "上排是過去，中排是現在，下排是未來，正中間是問題的核心。",
+    "hint.start1": "想著你的問題，從下面的牌裡選一張。",
+    "hint.startN": "想著你的問題，從下面的牌裡選 {n} 張。",
+    "hint.nineLayout": "九宮格：上排是過去，中排是現在，下排是未來，正中間是問題的核心。",
     "deckSeg.aria": "選擇牌組",
     "deck.rws": "萊德偉特塔羅",
     "deck.leno": "雷諾曼",
@@ -1718,7 +1747,7 @@ const I18N = {
       ["錨","穩定、堅持、長久","穩定下來，堅持會帶來長久的成果。","工作穩定，適合長期投入。","穩定可靠的關係，值得信賴。","堅持下去，學到的會紮實留下。","找到內在的穩定，不再漂泊。"],
       ["十字架","責任、考驗、信念","需要承擔的責任，也是讓你成長的課題。","壓力與責任較重，撐過去就會成長。","感情中的考驗，需要彼此扶持。","辛苦的學習階段，堅持就有收穫。","你承擔了很多，記得放下一些重擔。"]
     ],
-    "hint.next": "接著選「{which}」的牌，還要 {need} 張。",
+    "hint.next": "接著選「{which}」的牌，還要 {need} 張。",
     "hint.done": "點一下牌，可以放大看牌義。",
     "spread.aria": "蓋著的牌",
     "back.aria": "第 {i} 張蓋著的牌",
@@ -1726,7 +1755,7 @@ const I18N = {
     "deck.aria": "從牌堆抽一張牌",
     "deck.count": "牌堆 {left} 張 · 已抽 {drawn}",
     "deck.help": "點牌堆抽一張<br>按住牌可以拖曳<br>點牌可以放大",
-    "table.empty": "想著你的問題，點牌堆抽牌。<br>想抽幾張就抽幾張。",
+    "table.empty": "自由牌陣：沒有固定位置和張數。<br>點牌堆抽牌，想抽幾張就抽幾張。",
     "tcard.aria": "{name}，點一下放大，按住可以移動",
     "tcard.pos": "第 {n} 張",
     "toast.deckEmpty": "牌都抽完了，按「重新問問題」重新洗牌",
@@ -1737,7 +1766,7 @@ const I18N = {
     "m.question": "你的問題：{q}",
     "reading.eyebrow": "Your Reading",
     "reading.title": "整體解讀",
-    "reading.tip": "點上面的牌，可以看工作、愛情、學業、自己四個面向",
+    "reading.tip": "點上面的牌，可以放大看牌面",
     "reading.brand": "隨心工作坊",
     "shot.btn": "存成圖片",
     "shot.title": "解讀圖片",
@@ -1948,9 +1977,9 @@ const I18N = {
     "jarSeg.aria": "選擇籤筒",
     "jarSeg.mine": "我的短籤",
     "jarSeg.gy": "觀音靈籤",
-    "gy.s1": "想好問題，擲筊請示",
-    "gy.s2": "搖籤筒抽一支籤",
-    "gy.s3": "擲出聖筊，打開籤詩",
+    "gy.s1": "想好問題<br>擲筊請示",
+    "gy.s2": "搖籤筒<br>抽一支籤",
+    "gy.s3": "擲出聖筊<br>打開籤詩",
     "gy.qLabel": "心裡想問的事（可以不填）",
     "gy.qPh": "例如：這份工作適合我嗎？",
     "gy.jarAria": "搖籤筒抽籤",
@@ -1977,7 +2006,7 @@ const I18N = {
     "gy.sumT": "整體",
     "gy.file": "隨心工作坊-觀音靈籤-第{n}籤-{date}.png",
     "gy.qEcho": "你問的是：{q}",
-    "gy.note": "籤詩為台灣流傳的觀音一百籤；白話解說由本站撰寫，僅供參考與自我覺察。籤紙字型：全字庫正楷體（國家發展委員會，政府資料開放授權條款第1版）。",
+    "gy.note": "籤詩為台灣流傳的觀音一百籤；白話解說由本站撰寫，僅供參考與自我覺察。",
     "palette.aria": "短籤配色",
     "themes": { sakura: "櫻花粉", mistrose: "霧玫瑰", milktea: "奶茶杏", mint: "薄荷灰綠", haze: "霧霾藍", lavender: "薰衣草紫" },
     "examples": ["今天適合出門走走，晒晒太陽", "給自己買一杯喜歡的飲料", "傳訊息給一位很久沒聯絡的朋友", "把一直拖著的小事完成它", "今晚早點睡，好好休息", "對自己說：你已經做得很好了"],
@@ -2060,7 +2089,7 @@ const I18N = {
     "lang.label": "Language",
     "tabs.aria": "Sections",
     "tab.home": "Studio",
-    "tab.tarot": "Readings",
+    "tab.tarot": "Tarot",
     "tab.lots": "Slips",
     "tab.services": "Services",
     "tab.fun": "Fun",
@@ -2111,7 +2140,7 @@ const I18N = {
     "home.title": "Follow Heart Studio",
     "home.tagline": "Come with your real question,<br><em>and find your way back to your heart.</em>",
     "home.tilesAria": "Main sections",
-    "home.tile.tarot": "Tarot · Lenormand",
+    "home.tile.tarot": "Rider-Waite · Lenormand",
     "home.tile.lots": "Your own slips · Guanyin lots",
     "home.tile.fun": "A little surprise",
     "home.tile.services": "Book a reading or lessons",
@@ -2129,12 +2158,15 @@ const I18N = {
     "home.ctaBtn": "See services",
     "ig.title": "Find us on Instagram",
     "ig.help": "Scan the QR code with your phone, or tap the button below to open Instagram.",
+    "ig.helpPhone": "Tap the button below to open Instagram.",
     "ig.open": "Open Instagram",
     "ig.copy": "Copy handle",
     "ig.qrAlt": "QR code for Follow Heart Studio on Instagram",
     "toast.handleCopied": "Copied @followheart520",
     "home.note": "Tarot readings and slips are for reference only. Please trust your own judgment for important decisions.",
     "home.closing": "When your heart is here, all is well.",
+    "credits.sum": "Fonts & licenses",
+    "credits.body": "Interface fonts: Iansui, LXGW WenKai TC, Noto Serif TC, Noto Sans TC, Cormorant Garamond (SIL Open Font License).<br>Lot slip typeface: TW-Kai (National Development Council, Taiwan; Open Government Data License v1.0).",
     "install.title": "Put Follow Heart on your home screen",
     "install.text": "Opens in one tap, just like an app",
     "install.btn": "Add to phone",
@@ -2158,7 +2190,7 @@ const I18N = {
     "svc.lessonDesc": "No need to memorize card meanings, spreads, or reversals. Pick a tarot deck you love, and you'll be able to read for yourself and the people around you.",
     "svc.ear": "Yi'er Ear Meridian Massage",
     "svc.per": "Per session",
-    "svc.earDesc": "A gentle massage along the ear's energy meridians to help your body relax.",
+    "svc.earDesc": "Ear seeds (vaccaria seeds) are placed on the ear to stimulate its energy meridians and help your body relax.",
     "svc.locTitle": "Location",
     "svc.loc": "In-person readings and lessons are mainly in Taipei and New Taipei. For other areas, please provide a venue and cover travel costs.",
     "svc.bookTitle": "How to book",
@@ -2189,9 +2221,9 @@ const I18N = {
     "lspread.single": ["Guidance"],
     "lspread.three": ["Beginning", "Development", "Outcome"],
     "lspread.nine": ["1", "2", "3", "4", "Core", "6", "7", "8", "9"],
-    "hint.start1": "Hold your question in mind and choose one card below. (No reversals)",
-    "hint.startN": "Hold your question in mind and choose {n} cards below. (No reversals)",
-    "hint.nineLayout": "Top row is the past, middle row the present, bottom row the future. The center card is the heart of your question.",
+    "hint.start1": "Hold your question in mind and choose one card below.",
+    "hint.startN": "Hold your question in mind and choose {n} cards below.",
+    "hint.nineLayout": "Nine cards: top row is the past, middle row the present, bottom row the future. The center card is the heart of your question.",
     "deckSeg.aria": "Choose a deck",
     "deck.rws": "Rider–Waite Tarot",
     "deck.leno": "Lenormand",
@@ -2264,7 +2296,7 @@ const I18N = {
     "deck.aria": "Draw a card from the deck",
     "deck.count": "Deck {left} · Drawn {drawn}",
     "deck.help": "Tap the deck to draw<br>Press and hold a card to move it<br>Tap a card to enlarge it",
-    "table.empty": "Hold your question in mind and tap the deck to draw.<br>Draw as many cards as you like.",
+    "table.empty": "A free spread has no fixed positions or card count.<br>Hold your question in mind, tap the deck, and draw as many cards as you like.",
     "tcard.aria": "{name}. Tap to enlarge, press and hold to move",
     "tcard.pos": "Card {n}",
     "toast.deckEmpty": "All cards are drawn. Tap \"Ask Again\" to reshuffle.",
@@ -2275,7 +2307,7 @@ const I18N = {
     "m.question": "Your question: {q}",
     "reading.eyebrow": "整體解讀",
     "reading.title": "Your Reading",
-    "reading.tip": "Tap a card above to see its meaning for work, love, study and self",
+    "reading.tip": "Tap a card above to see it larger",
     "reading.brand": "Follow Heart Studio",
     "shot.btn": "Save as image",
     "shot.title": "Reading image",
@@ -2514,7 +2546,7 @@ const I18N = {
     "gy.sumT": "Overall",
     "gy.file": "follow-heart-guanyin-lot-{n}-{date}.png",
     "gy.qEcho": "Your question: {q}",
-    "gy.note": "The poems are the Guanyin 100 Lots as handed down in Taiwan. The English explanations are written by this site, for reflection only. Slip typeface: TW-Kai (National Development Council, Taiwan; Open Government Data License v1.0).",
+    "gy.note": "The poems are the Guanyin 100 Lots as handed down in Taiwan. The English explanations are written by this site, for reflection only.",
     "palette.aria": "Slip colors",
     "themes": { sakura: "Sakura Pink", mistrose: "Misty Rose", milktea: "Milk Tea", mint: "Sage Mint", haze: "Haze Blue", lavender: "Lavender" },
     "examples": ["Go for a walk and soak up some sun today", "Buy yourself a drink you love", "Message a friend you haven't talked to in a while", "Finish that small task you've been putting off", "Go to bed early tonight and rest well", "Tell yourself: you're doing great"],
@@ -2766,7 +2798,10 @@ function renderTarot(animate) {
   const free = T.mode === "free";
   $("#fixedStage").hidden = free; $("#freeStage").hidden = !free;
   if (free) renderTable(animate); else { renderSlots(-1); renderSpread(animate); }
+  syncResetBtn();
 }
+// 「重新問問題」等抽了牌才出現
+function syncResetBtn() { $("#tarotResetRow").hidden = !(T.mode === "free" ? T.free.length : T.picks.length); }
 
 function makeCard3d(card, flipped) {
   const w = document.createElement("div");
@@ -2868,6 +2903,7 @@ function readingItems() {
 }
 const readingDate = () => new Date().toLocaleDateString(document.documentElement.lang || "zh-Hant", { year: "numeric", month: "long", day: "numeric" });
 function renderReading() {
+  syncResetBtn();
   const free = T.mode === "free";
   const items = readingItems();
   const wasHidden = readingEl.hidden;
@@ -2884,6 +2920,7 @@ function renderReading() {
           <div class="r-top">${items.length > 1 || free ? `<span class="r-pos">${esc(pos)}</span>` : ""}<h3 class="r-name">${esc(cardName(card))}</h3></div>
           <p class="r-kw">${cardKw(card).map(esc).join(" · ")}</p>
           <p class="r-text">${esc(cardText(card))}</p>
+          ${card.p ? "" : `<dl class="aspects r-asp">${t("aspects").map((a, i) => `<div><dt>${esc(a)}</dt><dd>${esc(cardAspects(card)[i])}</dd></div>`).join("")}</dl>`}
         </div></li>`).join("")}</ol>
       <p class="r-foot"><span>${esc(t("reading.brand"))}</span><span>${esc(date)}</span></p>
     </div>
@@ -4160,7 +4197,7 @@ function setJar(jar) {
   $("#mineJar").hidden = GYS.jar === "gy";
   document.querySelectorAll("#jarSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.jar === GYS.jar)));
 }
-$("#jarSeg").addEventListener("click", e => { const b = e.target.closest("[data-jar]"); if (b) setJar(b.dataset.jar); });
+$("#jarSeg").addEventListener("click", e => { const b = e.target.closest("[data-jar]"); if (b) { setJar(b.dataset.jar); syncHash(false); } });
 
 function gyMsg(key, vars) { GYS.msgKey = key; GYS.msgVars = vars; $("#gyMsg").innerHTML = key ? t(key, vars) : ""; }
 function gyRenderStage() {
@@ -4736,7 +4773,7 @@ function bookCta(cls, key) {
 }
 document.addEventListener("click", e => {
   if (!e.target.closest("[data-gobook]")) return;
-  setTab("services");
+  setTab("services"); syncHash(true);
   requestAnimationFrame(() => $("#bookTitle").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
 });
 document.addEventListener("click", async e => {
@@ -4744,13 +4781,27 @@ document.addEventListener("click", async e => {
   try { await navigator.clipboard.writeText(t("svc.tpl")); } catch (err) { /* clipboard refused; the text is still on screen */ }
   toast(t("toast.copied"));
 });
+/* 每個分頁有自己的網址：#tarot、#guanyin（觀音靈籤）、#mylots（我的短籤）、#fun、#services；首頁沒有 # */
+const HASH_ALIAS = { guanyin: "gy", mylots: "mine" };
+function tabHash(tab) { return tab === "home" ? "" : tab === "lots" ? (GYS.jar === "gy" ? "guanyin" : "mylots") : tab; }
+function syncHash(push) {
+  const h = tabHash(document.documentElement.getAttribute("data-tab"));
+  if ((location.hash || "").slice(1) === h) return;
+  try { history[push ? "pushState" : "replaceState"](null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (err) { /* sandboxed frame: keep working without the URL */ }
+}
+function routeFromHash() {
+  const h = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+  if (HASH_ALIAS[h]) { setJar(HASH_ALIAS[h]); setTab("lots"); }
+  else setTab(TABS.includes(h) ? h : "home");
+}
+window.addEventListener("popstate", () => { routeFromHash(); window.scrollTo(0, 0); });
 function setTab(tab) {
   document.documentElement.setAttribute("data-tab", tab);
   document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
   TABS.forEach(k => { $("#view-" + k).hidden = k !== tab; });
   if (tab === "tarot" && T.mode === "free") fitTable();
 }
-document.querySelectorAll(".tabbar button, [data-goto]").forEach(b => b.addEventListener("click", () => { setTab(b.dataset.tab || b.dataset.goto); window.scrollTo(0, 0); }));
+document.querySelectorAll(".tabbar button, [data-goto]").forEach(b => b.addEventListener("click", () => { setTab(b.dataset.tab || b.dataset.goto); syncHash(true); window.scrollTo(0, 0); }));
 document.querySelectorAll("[data-copy-handle]").forEach(b => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText("@followheart520"); } catch (e) { /* clipboard refused; the toast still shows the handle */ }
   toast(t("toast.handleCopied"));
@@ -4762,8 +4813,7 @@ T.kind = KINDS[savedKind] && !KINDS[savedKind].priv ? savedKind : "rws";
 T.mode = K().modes.includes(savedMode) ? savedMode : "single";
 applyKind();
 T.deck = shuffle(K().cards.map(c => c.id));
-const hash = (location.hash || "").slice(1);
-setTab(TABS.includes(hash) ? hash : "home"); // the site always opens on the studio page
+routeFromHash(); syncHash(false); // no # opens the studio page; #tarot, #guanyin … open that tab
 applyLanguage();
 initVisits();
 })();
