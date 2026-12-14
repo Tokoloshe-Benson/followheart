@@ -4603,11 +4603,23 @@ async function funDraw() {
   FUN.hist = [FUN.res, ...FUN.hist].slice(0, FUN_HIST_MAX);
   FUN.cur[FUN.mode] = FUN.res.at; funSave();
   FUN.photo = null;
-  // 彩蛋：飲料之神抽完一次後，在結果下方（不跳視窗、不蓋住結果）問要不要耶誕老人的雙重好運；這次開網頁只問一次
-  if (FUN.mode === "god" && !FUN.santa && !FUN.asked) { FUN.asked = true; FUN.offer = true; }
   go.disabled = false; FUN.busy = false;
   renderFun();
   $("#funResult").scrollIntoView({ behavior: "smooth", block: "center" });
+  // 彩蛋：飲料之神抽完一次後，跳視窗問要不要耶誕老人的雙重好運（這次開網頁只問一次）。
+  // 等 3 秒讓客人先看完自己的飲料再跳出來（使用者 12-13 決定改回彈跳窗，結果下方的虛線框太難發現）
+  if (FUN.mode === "god" && !FUN.santa && !FUN.asked) {
+    FUN.asked = true;
+    setTimeout(async () => {
+      if (!modal.hidden || document.documentElement.getAttribute("data-tab") !== "fun" || FUN.mode !== "god") return;
+      const a = await ask(t("fun.santaAsk"), [{ label: t("fun.santaNo"), value: "no" }, { label: t("fun.santaYes"), value: "yes", solid: true }], "l");
+      if (a !== "yes") return;
+      FUN.santa = true; store.set("fun.santa", true);
+      setFunMode("santa");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      toast(t("fun.santaToast"));
+    }, 3000);
+  }
 }
 async function funMakeShot() {
   openShot(() => makeFunImage(), null, FUN.res.mode === "santa" ? "t" : "l", d => t("fun.file", { date: d }));
